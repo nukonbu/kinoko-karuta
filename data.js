@@ -258,5 +258,126 @@ const MUSHROOMS = [
     lookalike: "アカヤマドリ（食用）は管孔が黄色で変色しない。管孔の赤さと青変が決め手。",
     regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/dokuyamadori.jpg", author: "ヘブンリーブルー", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Doku_yamadori.jpg"
+  },
+  {
+    id: "himeajirogasa", name: "ヒメアジロガサ", scientific: "Galerina marginata",
+    edibility: "poison", season: "秋〜初冬", habitat: "針葉樹・広葉樹の枯れ木・切り株",
+    features: "傘は黄褐色〜茶色で小さく、湿るとぬめりがある。ひだは茶色っぽく、軸は細くてツバの名残がある。ドクツルタケと同じ系統の猛毒（アマトキシン）を持つ。",
+    clue: "枯れ木の小さな茶色い傘、ドクツルタケと同じ猛毒",
+    yomi: "食べられない。傘は黄褐色から茶色で小さく、湿るとぬめりがある。ひだは茶色っぽく、軸は細い。針葉樹や広葉樹の枯れ木や切り株に生える。ドクツルタケと同じ毒を持つ、世界的な猛毒として知られている。",
+    lookalike: "エノキタケやナメコ、クリタケなど枯れ木の食用菌と混生することがある。小さな茶色いキノコには手を出さないのが鉄則。",
+    regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "images/himeajirogasa.jpg", author: "Strobilomyces", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Galerina_marginata_051106Bw.jpg"
+  },
+  {
+    id: "tamagotakemodoki", name: "タマゴタケモドキ", scientific: "Amanita neoovoidea",
+    edibility: "poison", season: "夏〜秋", habitat: "シイ・カシ・ブナなどの林の地面",
+    features: "全体が白〜淡い黄色で、幼菌は卵のような白い殻から出てくる。タマゴタケに似るが、傘は白っぽく、ひだも白い。腎臓を壊す毒があるとされる。",
+    clue: "卵から出る白い傘、タマゴタケに似た毒",
+    yomi: "食べられない。全体が白から淡い黄色で、幼菌は白い卵のような殻から出てくる。シイ・カシ・ブナなどの林の地面に生える。タマゴタケに似て非なる、毒のテングタケとして知られている。",
+    lookalike: "タマゴタケ（食用）は傘が赤く、ひだと軸が黄色い。白いタマゴタケ型はドクツルタケも含め、絶対に食べない。",
+    regions: ["関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "images/tamagotakemodoki.jpg", author: "Σ64", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Amanita_neoovoidea_01.jpg"
+  },
+  {
+    id: "kurohatsu", name: "クロハツ", scientific: "Russula nigricans",
+    edibility: "poison", season: "夏〜秋", habitat: "シイ・カシ・ブナなどの林の地面",
+    features: "傘は初め白っぽく、のちに灰褐色〜黒っぽくなる。傷つけると赤く変色し、やがて全体が黒くなる。ひだは厚く、間隔が広い。毒がある。",
+    clue: "傷で赤く、やがて真っ黒になるベニタケ",
+    yomi: "食べられない。傘は初め白っぽく、やがて灰褐色から黒っぽく染まる。傷つけると赤くなり、最後は全体が黒くなる。シイ・カシ・ブナなどの林の地面に生える。黒く染まる姿が名前の由来の、有毒なベニタケとして知られている。",
+    lookalike: "ニセクロハツ（猛毒）は変色が速く、夏に多い。黒変するベニタケの仲間は種類が多く、同定が難しいので食べない。",
+    regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "images/kurohatsu.jpg", author: "Holger Krisp", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Dickblättrige_Schwärz-Täubling_Russula_nigricans.jpg"
+  },
+  {
+    id: "matsutakemodoki", name: "マツタケモドキ", scientific: "Tricholoma fulvocastaneum",
+    edibility: "caution", season: "秋", habitat: "コナラ・クヌギ・シイなどの広葉樹林の地面",
+    features: "傘は栗色〜黄褐色で、マツタケに似た姿だが香りは弱い。松林ではなく広葉樹林に出る。人によってはお腹を壊すことがあり、要注意。",
+    clue: "マツタケの顔で広葉樹林、香りの弱い要注意",
+    yomi: "食べられない。傘は栗色から黄褐色で、マツタケに似た姿だが香りは弱い。アカマツ林ではなく、コナラやクヌギなどの広葉樹林の地面に生える。人によってはお腹を壊す、要注意のマツタケ風として知られている。",
+    lookalike: "マツタケ（食用）はアカマツ林に出て香りが強い。生える林と香りの強さで見分けるが、無理に食べないのが無難。",
+    regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "images/matsutakemodoki.jpg", author: "Vihane", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:2015-08-20_Tricholoma_fulvocastaneum_743199.jpg"
+  },
+  {
+    id: "mukitake", name: "ムキタケ", scientific: "Sarcomyxa serotina",
+    edibility: "edible", season: "晩秋〜初冬", habitat: "ブナ・ナラなどの枯れ木・倒木",
+    features: "傘はオリーブ色〜黄褐色でぬめりがあり、ひだは鮮やかな黄色。軸は短く黄色い。寒くなってから出る、遅い時期のキノコ。",
+    clue: "オリーブの傘に黄色いひだ、寒さの中で出る",
+    yomi: "食べられる。傘はオリーブ色から黄褐色でぬめりがあり、ひだは鮮やかな黄色をしている。ブナ・ナラなどの枯れ木や倒木に、晩秋から初冬の寒い時期に生える。寒さに強い遅出のキノコとして知られている。",
+    lookalike: "ツキヨタケ（毒）はひだが暗闇で光り、肉に黒いシミがある。黄色いひだと、シミがないことで見分ける。",
+    regions: ["北海道", "東北", "関東", "中部", "近畿", "中国"],
+    img: "images/mukitake.jpg", author: "Holger Krisp", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Gelbstielige_Muschelseitling_Panellus_serotinus_2.jpg"
+  },
+  {
+    id: "usuhiratake", name: "ウスヒラタケ", scientific: "Pleurotus pulmonarius",
+    edibility: "edible", season: "春〜秋", habitat: "広葉樹の枯れ木・切り株",
+    features: "傘は白っぽく薄く、ヒラタケより小型で色が淡い。棚のように重なって出る。暖かい時期にも出るのがヒラタケとの違い。",
+    clue: "白くて薄い棚の傘、夏にも出るヒラタケの仲間",
+    yomi: "食べられる。傘は白っぽくて薄く、棚のように重なって出る。広葉樹の枯れ木や切り株に、春から秋まで生える。ヒラタケより色が薄く、暖かい時期にも出る仲間として知られている。",
+    lookalike: "スギヒラタケ（要注意）はスギの木に出て、秋だけ。生える木と季節で見分ける。ツキヨタケ（毒）はひだが光る。",
+    regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "images/usuhiratake.jpg", author: "Michel Langeveld", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Pleurotus_pulmonarius_103465331.jpg"
+  },
+  {
+    id: "urabeni", name: "ウラベニホテイシメジ", scientific: "Entoloma sarcopum",
+    edibility: "edible", season: "秋", habitat: "シイ・カシ・ブナなどの林の地面",
+    features: "傘は灰褐色で大きく、肉が厚い。ひだは初め白く、熟すと淡いピンク色になる。ホンシメジに似た姿の大型のキノコ。",
+    clue: "大きな灰色の傘、ひだの裏がほんのりピンク",
+    yomi: "食べられる。傘は灰褐色で大きく、肉が厚い。ひだは初め白く、熟すと淡いピンク色に染まる。シイ・カシ・ブナなどの林の地面に生える。裏が紅色になる大きなシメジとして知られている。",
+    lookalike: "クサウラベニタケ（毒）もひだはピンク色になる。傘の大きさと肉の厚さなどを総合して見分け、迷えば食べない。",
+    regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "images/urabeni.jpg", author: "lxjfx", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:2017-10-10_Entoloma_sarcopum_Nagas._&_Hongo_797763.jpg"
+  },
+  {
+    id: "bakamatsutake", name: "バカマツタケ", scientific: "Tricholoma bakamatsutake",
+    aliases: ["ニセマツタケ"],
+    edibility: "edible", season: "秋", habitat: "コナラ・クヌギ・シイなどの広葉樹林の地面",
+    features: "マツタケに似た姿と香りを持つが、松林ではなく広葉樹林に出る。香りはマツタケよりやや控えめ。味のよい食用キノコ。ニセマツタケとも呼ばれる。",
+    clue: "広葉樹林のマツタケの顔、香りは少し控えめ",
+    yomi: "食べられる。マツタケに似た姿で、香りも似ているが少し控えめ。アカマツ林ではなく、コナラやクヌギ、シイなどの広葉樹林の地面に生える。ニセマツタケとも呼ばれる、広葉樹林のマツタケとして知られている。",
+    lookalike: "マツタケ（食用）はアカマツ林に出る。マツタケモドキ（要注意）は香りがさらに弱い。生える林が決め手。",
+    regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "", author: "ヘブンリーブルー", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Bakamatsutake.jpg"
+  },
+  {
+    id: "akahatsu", name: "アカハツ", scientific: "Lactarius akahatsu",
+    edibility: "edible", season: "夏〜秋", habitat: "アカマツ・クロマツ林の地面",
+    features: "傘は赤橙色で、傷つけると赤い乳液が出て、のちに緑色に変色する。ひだも橙色。松林の代表的な食用のチチタケの仲間。",
+    clue: "松林の赤い傘、傷から赤い乳、やがて緑に",
+    yomi: "食べられる。傘は赤橙色で、傷つけると赤い乳液が出て、やがて緑色に変色する。アカマツ・クロマツ林の地面に生える。赤い乳を出す松林のキノコとして知られている。",
+    lookalike: "ドクササコ（毒）は乳液が出ず、笹やぶに出る。乳液の色と変色を確かめること。似たチチタケの仲間は多いので慎重に。",
+    regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "", author: "lxjfx", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lactarius_akahatsu_Nobuj._Tanaka_665711.jpg"
+  },
+  {
+    id: "chichitake", name: "チチタケ", scientific: "Lactifluus volemus",
+    edibility: "edible", season: "夏〜秋", habitat: "ブナ・ナラ・シイなどの林の地面",
+    features: "傘は黄褐色〜茶色で、表面はビロード状。傷つけると白い乳液がたくさん出て、空気に触れると茶色くなる。魚のような独特の匂いがある。",
+    clue: "茶色い傘から白い乳、独特の匂いのする夏の味",
+    yomi: "食べられる。傘は黄褐色から茶色で、表面はビロードのよう。傷つけると白い乳液がたくさん出て、やがて茶色に変わる。ブナ・ナラ・シイなどの林の地面に生える。乳の多さと独特の匂いで知られる、夏の食用キノコだ。",
+    lookalike: "ドクササコ（毒）は乳液が出ない。乳液が出るかどうかが大きな分かれ目になる。",
+    regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "", author: "James St. John", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Lactifluus_volemus_(tawny_milkcap_mushroom)_1.jpg"
+  },
+  {
+    id: "akayamadori", name: "アカヤマドリ", scientific: "Rugiboletus extremiorientalis",
+    edibility: "edible", season: "夏〜秋", habitat: "ブナ・ミズナラ・シイなどの林の地面",
+    features: "傘は赤褐色〜黄赤色で大きく、裏の管孔は黄色。肉は傷つけても変色しない。軸は太く黄色っぽい。大型の食用イグチ。",
+    clue: "山の大きな赤い傘、裏は黄色で変色なし",
+    yomi: "食べられる。傘は赤褐色から黄赤色で大きく育ち、裏の管孔は黄色い。肉は傷つけても青くならない。ブナ・ミズナラ・シイなどの林の地面に生える。山にどっしりと出る、大型の食用イグチとして知られている。",
+    lookalike: "ドクヤマドリ（毒）は管孔が赤っぽく、肉が青く変色する。管孔の色と変色の有無が決め手。",
+    regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "", author: "Σ64", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Leccinum_extremiorientale_01.jpg"
+  },
+  {
+    id: "beninaginata", name: "ベニナギナタタケ", scientific: "Clavulinopsis miyabeana",
+    edibility: "edible", season: "夏〜秋", habitat: "林の地面、苔の間",
+    features: "鮮やかな赤〜橙赤色の、細い棒状（ナギナタ状）のキノコ。高さは数センチで、群生することが多い。小型で、量はあまり取れない。",
+    clue: "苔に立つ赤いナギナタ、小さな棒の群れ",
+    yomi: "食べられる。鮮やかな赤から橙赤色の、細い棒のような姿をしている。林の地面や苔の間に、夏から秋に生える。赤いナギナタのような姿が名前の由来の、小さなキノコとして知られている。",
+    lookalike: "カエンタケ（猛毒）も赤い棒状だが、太く炎のような形で、枯れ木の根元に出る。赤い棒状のキノコはカエンタケを疑い、近寄らないのが安全。",
+    regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
+    img: "", author: "Alpsdake", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Clavulinopsis_miyabeana.jpg"
   }
 ];
