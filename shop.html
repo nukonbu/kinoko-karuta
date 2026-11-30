@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>きのこ屋さん ― キノコ採りとお店経営ゲーム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#26221c; --paper:#f8f0d8; --paper2:#efe3c2; --line:#26221c;
+    --red:#d84a4a; --green:#3f9e4d; --blue:#3a6fd8; --gold:#d8a03a;
+    --poison:#8e44ad; --caution:#e67e22;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; background:#2e3138; color:var(--ink);
+    font-family:"DotGothic16","Hiragino Kaku Gothic ProN",sans-serif;
+    display:flex; justify-content:center; padding:10px 6px 40px}
+  #app{width:100%; max-width:560px}
+  .panel{background:var(--paper); border:4px solid var(--line); border-radius:6px;
+    box-shadow:0 4px 0 #14161a; padding:14px; margin-bottom:12px}
+  h1{font-size:1.5rem; margin:0 0 6px; letter-spacing:.05em}
+  h2{font-size:1.15rem; margin:0 0 8px}
+  p{line-height:1.7; margin:6px 0}
+  .note{color:#6b6250; font-size:.85rem}
+  button{font-family:inherit; font-size:1rem; background:#fff; color:var(--ink);
+    border:3px solid var(--line); border-radius:6px; padding:8px 14px; cursor:pointer;
+    box-shadow:0 3px 0 var(--line)}
+  button:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  button.primary{background:var(--gold)}
+  button.go{background:var(--green); color:#fff}
+  button.danger{background:var(--red); color:#fff}
+  button:disabled{opacity:.45; cursor:default}
+  button.sel{background:var(--blue); color:#fff}
+  input[type=text], input[type=number]{font-family:inherit; font-size:1.05rem;
+    border:3px solid var(--line); border-radius:6px; padding:8px; width:100%; background:#fff}
+  .row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .hidden{display:none !important}
+  .statusbar{display:flex; gap:10px; flex-wrap:wrap; background:var(--ink); color:#ffe9a8;
+    border-radius:6px; padding:8px 12px; font-size:.95rem; margin-bottom:12px}
+  .statusbar b{color:#fff}
+  .choices{display:grid; gap:8px}
+  .choices button{text-align:left}
+  .sprite{image-rendering:pixelated; width:64px; height:64px}
+  .sprite.big{width:96px; height:96px}
+  .hero-pick{display:flex; gap:10px}
+  .hero-pick button{flex:1; text-align:center; padding:10px 4px}
+  .check{display:flex; gap:10px; align-items:flex-start; background:#fff; border:3px solid var(--line);
+    border-radius:6px; padding:10px; margin:8px 0; cursor:pointer; text-align:left; width:100%}
+  .check .box{flex:none; width:26px; height:26px; border:3px solid var(--line); border-radius:4px;
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem; background:#fff}
+  .check.done .box{background:var(--green); color:#fff}
+  .check.done{opacity:.75}
+  canvas#mtCanvas{width:100%; image-rendering:pixelated; border:4px solid var(--line); border-radius:6px; background:#79b657}
+  .gauge{height:18px; border:3px solid var(--line); border-radius:6px; background:#fff; overflow:hidden}
+  .gauge>div{height:100%; background:var(--green); transition:width .2s}
+  .gauge.low>div{background:var(--red)}
+  .dpad{display:grid; grid-template-columns:repeat(3,64px); grid-template-rows:repeat(3,52px);
+    gap:4px; justify-content:center; margin:10px 0}
+  .dpad button{padding:0; font-size:1.2rem}
+  .dpad .empty{visibility:hidden}
+  .item{display:flex; gap:10px; background:#fff; border:3px solid var(--line); border-radius:6px;
+    padding:8px; margin:8px 0; align-items:center}
+  .item img{width:64px; height:64px; object-fit:cover; border:2px solid var(--line); border-radius:4px; cursor:zoom-in}
+  .item .grow{flex:1; min-width:0}
+  .item input[type=text]{padding:4px 8px; font-size:.95rem}
+  .item input[type=number]{width:90px; padding:4px 8px}
+  .shelf{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+  .goods{background:#fff; border:3px solid var(--line); border-radius:6px; padding:8px; text-align:center}
+  .goods img{width:100%; height:90px; object-fit:cover; border:2px solid var(--line); border-radius:4px}
+  .cust{position:relative; display:inline-block; margin:4px}
+  .bubble{position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#fff;
+    border:2px solid var(--line); border-radius:8px; padding:2px 8px; font-size:.8rem; white-space:nowrap; z-index:3}
+  #shopFloor{min-height:120px; background:repeating-linear-gradient(0deg,#e8d9ae,#e8d9ae 16px,#e0cf9e 16px,#e0cf9e 32px);
+    border:3px solid var(--line); border-radius:6px; padding:10px; overflow:hidden}
+  .modal{position:fixed; inset:0; background:rgba(20,18,12,.72); display:flex; align-items:center;
+    justify-content:center; z-index:50; padding:12px}
+  .modal .card{background:var(--paper); border:4px solid var(--line); border-radius:8px;
+    max-width:520px; width:100%; max-height:92vh; overflow:auto; padding:14px}
+  .zoombox{overflow:hidden; border:3px solid var(--line); border-radius:6px; background:#111;
+    height:320px; touch-action:none; position:relative}
+  .zoombox img{position:absolute; left:50%; top:50%; max-width:none; cursor:grab; user-select:none; -webkit-user-drag:none}
+  .log{background:#fff; border:3px solid var(--line); border-radius:6px; padding:8px 12px;
+    min-height:64px; line-height:1.7; font-size:.92rem}
+  .big-emoji{font-size:2rem}
+  a{color:var(--blue)}
+  .center{text-align:center}
+  .shop-sign{background:var(--ink); color:#ffe9a8; text-align:center; padding:12px; border-radius:6px;
+    font-size:1.4rem; letter-spacing:.1em; margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- タイトル -->
+  <section id="scrTitle" class="panel">
+    <div class="shop-sign">🍄 きのこ屋さん 🍄</div>
+    <h1 class="center">キノコ採りと お店経営ゲーム</h1>
+    <p>山でキノコを採って、自分で名前をつけて、お店で売るゲームです。写真は実写、同定はあなたの目が頼り。毒キノコを売ってしまうと、翌日、保健所がやってきます。</p>
+    <div class="choices">
+      <button class="primary" id="btnNew">▶ はじめから（開業する）</button>
+      <button id="btnContinue">▶ つづきから</button>
+      <button id="btnHow">▶ あそびかた</button>
+    </div>
+    <p class="note">同定に迷ったら、<a href="index.html" target="_blank" rel="noopener">キノコ図鑑・カルタ</a>で写真を見比べてみよう。このゲームは学習用です。実際のキノコ採りと販売では、必ず専門家の確認を受けてください。</p>
+  </section>
+
+  <!-- 遊び方 -->
+  <section id="scrHow" class="panel hidden">
+    <h2>あそびかた</h2>
+    <p>1. <b>開業</b>：主人公と屋号を決めて、開業の手続きを済ませます。</p>
+    <p>2. <b>キノコ採り</b>：山を歩いてキノコを探します。歩くたび・時間がたつたびに体力が減ります。休憩と補給で回復。体力が尽きると…最悪の結末も。</p>
+    <p>3. <b>命名</b>：収穫したキノコには名前をつけます（例「赤いきのこ」）。同じ種類は次からその名前でカゴに入ります。名前はいつでも変えられます。</p>
+    <p>4. <b>品並べと開店</b>：開店前に品物と値段を決めて並べます。品名は収穫時につけた名前です。</p>
+    <p>5. <b>事件</b>：毒キノコを売ると翌日に保健所が来て評判が下がります。要注意キノコは苦情が来ることも。同定できた種類は、あとから分かるようになります。</p>
+    <button id="btnHowBack">もどる</button>
+  </section>
+
+  <!-- 開業ウィザード -->
+  <section id="scrSetup" class="panel hidden">
+    <h2 id="setupTitle">開業の準備</h2>
+    <div id="setupBody"></div>
+  </section>
+
+  <!-- 朝の画面 -->
+  <section id="scrDay" class="panel hidden">
+    <div class="statusbar" id="dayStatus"></div>
+    <h2 id="dayTitle"></h2>
+    <p id="dayWeather"></p>
+    <div class="log" id="dayLog"></div>
+    <div class="choices" style="margin-top:10px" id="dayChoices"></div>
+  </section>
+
+  <!-- 山 -->
+  <section id="scrMountain" class="panel hidden">
+    <div class="statusbar" id="mtStatus"></div>
+    <canvas id="mtCanvas" width="384" height="288"></canvas>
+    <p style="margin:8px 0 2px">体力</p>
+    <div class="gauge" id="staminaGauge"><div style="width:100%"></div></div>
+    <div class="dpad">
+      <span class="empty"></span><button data-dx="0" data-dy="-1">▲</button><span class="empty"></span>
+      <button data-dx="-1" data-dy="0">◀</button>
+      <button id="btnMtCenter">待つ</button>
+      <button data-dx="1" data-dy="0">▶</button>
+      <span class="empty"></span><button data-dx="0" data-dy="1">▼</button><span class="empty"></span>
+    </div>
+    <div class="row">
+      <button id="btnRest">休憩する（体力+22／時間が進む）</button>
+      <button id="btnSupply">補給する</button>
+      <button id="btnGoHome">山を下りる</button>
+    </div>
+    <p class="note" id="mtInfo"></p>
+    <div class="log" id="mtLog"></div>
+  </section>
+
+  <!-- 仕分け -->
+  <section id="scrSort" class="panel hidden">
+    <div class="statusbar" id="sortStatus"></div>
+    <h2>仕分け</h2>
+    <p>カゴの中身を確認します。名前はここでも変えられます。売りたくないものは捨てることもできます。</p>
+    <div id="sortList"></div>
+    <div class="row">
+      <button class="primary" id="btnToArrange">品並べへすすむ</button>
+      <button id="btnSkipShop">今日は店を開けない（翌日へ）</button>
+    </div>
+  </section>
+
+  <!-- 品並べ -->
+  <section id="scrArrange" class="panel hidden">
+    <div class="statusbar" id="arrStatus"></div>
+    <h2>品並べ</h2>
+    <p>開店前に、売る個数と値段を決めます。ラベルには品名と産地（国内産・山採り）が表示されます。同定に自信のないものは、売らないのがお店の決まりです。</p>
+    <div id="arrList"></div>
+    <div class="row">
+      <button class="go" id="btnOpen">開店する！</button>
+      <button id="btnBackSort">仕分けにもどる</button>
+    </div>
+  </section>
+
+  <!-- お店 -->
+  <section id="scrShop" class="panel hidden">
+    <div class="shop-sign" id="shopSign"></div>
+    <div class="statusbar" id="shopStatus"></div>
+    <h2>売り場</h2>
+    <div class="shelf" id="shelf"></div>
+    <h2 style="margin-top:14px">お客さん</h2>
+    <div id="shopFloor"></div>
+    <div class="log" id="shopLog" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="danger" id="btnClose">閉店する</button>
+    </div>
+  </section>
+
+  <!-- 精算 -->
+  <section id="scrResult" class="panel hidden">
+    <h2>今日の精算</h2>
+    <div class="log" id="resultLog"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="btnNextDay">翌日へ</button>
+    </div>
+  </section>
+
+  <!-- 終了 -->
+  <section id="scrOver" class="panel hidden">
+    <h2 id="overTitle"></h2>
+    <p id="overText"></p>
+    <div class="row">
+      <button class="primary" id="btnRetryDay">その日の朝からやり直す</button>
+      <button id="btnToTitle">タイトルへ</button>
+    </div>
+  </section>
+
+  <p class="center note"><a href="index.html">← キノコ同定カルタ・図鑑にもどる</a></p>
+</div>
+
+<!-- 写真モーダル（発見時） -->
+<div id="photoModal" class="modal hidden">
+  <div class="card">
+    <h2>キノコを見つけた！</h2>
+    <div class="zoombox" id="zoomBox"><img id="zoomImg" alt="キノコの写真"></div>
+    <div class="row" style="margin-top:8px">
+      <button data-zoom="1">×1</button><button data-zoom="2">×2</button><button data-zoom="4">超拡大 ×4</button>
+      <span class="note">ドラッグで動かせます</span>
+    </div>
+    <p id="observeNote"></p>
+    <p id="knownNote"></p>
+    <div class="row">
+      <button class="go" id="btnHarvest">収穫する</button>
+      <button id="btnLeave">そっとしておく</button>
+    </div>
+  </div>
+</div>
+
+<!-- 命名モーダル -->
+<div id="nameModal" class="modal hidden">
+  <div class="card">
+    <h2>名前をつけよう</h2>
+    <p>初めて採る種類のキノコです。見た目で名前をつけてください。同じ種類を次に採ると、この名前でカゴに入ります（あとから変更できます）。</p>
+    <input type="text" id="nameInput" maxlength="20">
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="btnNameOk">この名前で収穫</button>
+    </div>
+  </div>
+</div>
+
+<!-- イベントモーダル -->
+<div id="eventModal" class="modal hidden">
+  <div class="card">
+    <h2 id="eventTitle"></h2>
+    <p id="eventText"></p>
+    <div class="row"><button class="primary" id="btnEventOk">分かった</button></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+/* ============ ピクセル絵 ============ */
+var HEAD = {
+ girl:["................",".....AAAAAA.....","...AAAAAAAAAA...",".AAAAAAAAAAAAAA.","...HHHHHHHHHH...","...HHSSSSSSHH...","...HSSKSSKSSH...","....SRSSSSRS...."],
+ young:["................",".....AAAAAA.....","....AAAAAAAA....","..AAAAAAAAAAAA..","...HHHHHHHHHH...","....SSSSSSSS....","....SSKSSKSS....","....SSSSSSSS...."],
+ old:["................","....HHHHHHHH....","...HHHHHHHHHH...","...HHSSSSSSHH...","....SSSSSSSS....","....SSKSSKSS....","....SSSSSSSS....","....HHHHHHHH...."]
+};
+var BODY = ["...TTTTTTTTTT...","..TTTTTTTTTTTT..","..TSTTTTTTTST...","....TTTTTTTT....","....PPPPPPPP....","....PPP..PPP....","....PPP..PPP....","...BBBB..BBBB..."];
+var BASEC = {K:"#2b2b2b",S:"#f2c894",R:"#f2a0a0",B:"#4a3428"};
+var HEROES = [
+ {kind:"girl", pal:{A:"#e8c85a",H:"#6b4226",T:"#d84a4a",P:"#3a5f9e"}, label:"山ガール"},
+ {kind:"young", pal:{A:"#3f9e4d",H:"#33302e",T:"#3a6fd8",P:"#5b4a3a"}, label:"若手ハンター"},
+ {kind:"old", pal:{A:"#c9c9c9",H:"#c9c9c9",T:"#7a5c38",P:"#4a4a55"}, label:"ベテラン"}
+];
+var CUST_PALS = [
+ {A:"#d8a03a",H:"#8a2f2f",T:"#9e4a8a",P:"#3a5f9e"},
+ {A:"#3f9e4d",H:"#33302e",T:"#4aa3a2",P:"#5b4a3a"},
+ {A:"#d84a4a",H:"#6b4226",T:"#d8a03a",P:"#4a4a55"},
+ {A:"#3a6fd8",H:"#c9c9c9",T:"#3f9e4d",P:"#5b4a3a"},
+ {A:"#9e4a8a",H:"#33302e",T:"#3a6fd8",P:"#7a5c38"}
+];
+function spriteCanvas(kind, pal, scale){
+  var rows = HEAD[kind].concat(BODY);
+  var cv = document.createElement("canvas"); cv.width=16; cv.height=16;
+  var ctx = cv.getContext("2d");
+  var colors = {}; Object.keys(BASEC).forEach(function(k){colors[k]=BASEC[k];});
+  Object.keys(pal).forEach(function(k){colors[k]=pal[k];});
+  rows.forEach(function(row,y){
+    for(var x=0;x<16;x++){
+      var ch = row[x]; if(ch===".") continue;
+      ctx.fillStyle = colors[ch] || "#000"; ctx.fillRect(x,y,1,1);
+    }
+  });
+  if(scale && scale!==1){
+    var big = document.createElement("canvas"); big.width=16*scale; big.height=16*scale;
+    var bctx = big.getContext("2d"); bctx.imageSmoothingEnabled=false;
+    bctx.drawImage(cv,0,0,big.width,big.height); return big;
+  }
+  return cv;
+}
+function spriteImg(kind, pal, cls){
+  var img = document.createElement("img");
+  img.className = "sprite "+(cls||""); img.alt="";
+  img.src = spriteCanvas(kind, pal, 4).toDataURL();
+  return img;
+}
+/* ============ データ ============ */
+function byId(id){ return MUSHROOMS.find(function(m){return m.id===id;}); }
+var BASE_PRICE = {matsutake:2800, bakamatsutake:1500, honshimeji:1200, maitake:900, tamagotake:800,
+  akayamadori:700, urabeni:600, nameko:500, hatakeshimeji:500, shiitake:450, mukitake:450,
+  kuritake:400, murasakishimeji:400, akahatsu:400, chichitake:400, hiratake:350, usuhiratake:350,
+  amitake:350, enokitake:300, beninaginata:300};
+function basePrice(m){ return BASE_PRICE[m.id] || (m.edibility==="edible"?400:(m.edibility==="caution"?350:500)); }
+var COLOR_WORDS = [["赤","赤いきのこ"],["橙","オレンジのきのこ"],["オレンジ","オレンジのきのこ"],
+  ["白","白いきのこ"],["紫","紫のきのこ"],["黒","黒いきのこ"],["黄","黄色いきのこ"],
+  ["緑","緑のきのこ"],["灰","灰色のきのこ"],["オリーブ","オリーブ色のきのこ"],["茶","茶色いきのこ"],["褐","茶色いきのこ"]];
+function defaultName(m){
+  var text = m.features + m.clue;
+  var best = null, bestIdx = Infinity;
+  COLOR_WORDS.forEach(function(cw){
+    var i = text.indexOf(cw[0]);
+    if(i>=0 && i<bestIdx){ bestIdx = i; best = cw[1]; }
+  });
+  return best || "山のきのこ";
+}
+/* ============ 状態 ============ */
+var SAVE_KEY = "kinokoShopSaveV1";
+var S = null;         // セーブ全体
+var daySnap = null;   // その日の朝のスナップショット（デッドエンド時リトライ用）
+function newSave(){
+  return { hero:0, heroName:"", shopName:"", day:1, money:3000, rep:50,
+    inv:{}, named:{}, known:{}, supplies:{onigiri:2, drink:0},
+    pendingPoison:[], pendingComplaint:false, closedDays:0, poisonCount:0,
+    totalSales:0, started:true };
+}
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{ var s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; }catch(e){ return null; }
+}
+function invCount(){
+  return Object.keys(S.inv).reduce(function(a,k){ return a + S.inv[k].count; }, 0);
+}
+function snapshot(){ daySnap = JSON.stringify(S); }
+/* ============ 画面共通 ============ */
+var SCREENS = ["scrTitle","scrHow","scrSetup","scrDay","scrMountain","scrSort","scrArrange","scrShop","scrResult","scrOver"];
+function show(id){
+  SCREENS.forEach(function(s){ document.getElementById(s).classList.toggle("hidden", s!==id); });
+  window.scrollTo(0,0);
+}
+function statusHtml(extra){
+  return "<span>"+S.day+"日目</span><span>所持金 <b>¥"+S.money.toLocaleString()+"</b></span>"+
+    "<span>評判 <b>"+S.rep+"</b></span><span>カゴ <b>"+invCount()+"</b> 個</span>"+(extra||"");
+}
+function eventModal(title, text, cb){
+  document.getElementById("eventTitle").textContent = title;
+  document.getElementById("eventText").innerHTML = text;
+  var m = document.getElementById("eventModal"); m.classList.remove("hidden");
+  document.getElementById("btnEventOk").onclick = function(){ m.classList.add("hidden"); if(cb) cb(); };
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ============ タイトル ============ */
+document.getElementById("btnHow").addEventListener("click", function(){ show("scrHow"); });
+document.getElementById("btnHowBack").addEventListener("click", function(){ show("scrTitle"); });
+document.getElementById("btnContinue").addEventListener("click", function(){
+  var s = load();
+  if(!s || !s.started){ eventModal("セーブがありません", "まだ開業していません。「はじめから」で開業してください。"); return; }
+  S = s; snapshot(); startDay(true);
+});
+document.getElementById("btnNew").addEventListener("click", function(){
+  S = newSave(); setupStep = 0; renderSetup(); show("scrSetup");
+});
+
+/* ============ 開業ウィザード ============ */
+var setupStep = 0, heroPick = 0;
+var PROCEDURES = [
+ {t:"保健所に相談する", d:"野生キノコを売りたい、と保健所に相談します。教わった大原則は2つ。「確実に同定できるものだけを売ること」「毒キノコを絶対に混ぜないこと」。"},
+ {t:"食品衛生責任者を置く", d:"食品を扱う店には責任者が必要です。講習を受けて、衛生管理の資格を取ります。"},
+ {t:"税務署に開業届を出す", d:"個人事業の開業届出書を税務署に提出します。これで正式に個人事業主です。"},
+ {t:"表示のルールを確認する", d:"売る時は食品表示が必要です。品名と原産地（国内産・山採り）をラベルに付けます。値段もはっきりと。"}
+];
+var procDone = [false,false,false,false];
+function renderSetup(){
+  var body = document.getElementById("setupBody");
+  var title = document.getElementById("setupTitle");
+  if(setupStep===0){
+    title.textContent = "開業の準備（1/3）主人公を決めよう";
+    body.innerHTML = "<p>お店をやる人を選んでください。</p><div class='hero-pick' id='heroPick'></div>"+
+      "<p>名前</p><input type='text' id='heroName' maxlength='12' placeholder='例：あおい'>"+
+      "<div class='row' style='margin-top:12px'><button class='primary' id='setupNext'>つぎへ</button></div>";
+    var pick = document.getElementById("heroPick");
+    HEROES.forEach(function(h, i){
+      var b = document.createElement("button");
+      b.appendChild(spriteImg(h.kind, h.pal, "big"));
+      var lb = document.createElement("div"); lb.textContent = h.label; b.appendChild(lb);
+      if(i===heroPick) b.classList.add("sel");
+      b.addEventListener("click", function(){ heroPick = i; renderSetup(); });
+      pick.appendChild(b);
+    });
+    document.getElementById("heroName").value = S.heroName || "";
+    document.getElementById("setupNext").addEventListener("click", function(){
+      S.hero = heroPick;
+      S.heroName = document.getElementById("heroName").value.trim() || "あおい";
+      setupStep = 1; renderSetup();
+    });
+  }else if(setupStep===1){
+    title.textContent = "開業の準備（2/3）屋号を決めよう";
+    body.innerHTML = "<p>お店の名前（屋号）を決めてください。看板に大きく出ます。</p>"+
+      "<input type='text' id='shopName' maxlength='16' placeholder='例：きのこ屋 山の恵み'>"+
+      "<div class='shop-sign' id='signPreview' style='margin-top:12px'></div>"+
+      "<div class='row'><button class='primary' id='setupNext'>つぎへ</button><button id='setupBack'>もどる</button></div>";
+    var inp = document.getElementById("shopName");
+    var prev = document.getElementById("signPreview");
+    function upd(){ prev.textContent = "🏠 " + (inp.value.trim() || "（屋号）"); }
+    inp.addEventListener("input", upd); inp.value = S.shopName || ""; upd();
+    document.getElementById("setupNext").addEventListener("click", function(){
+      S.shopName = inp.value.trim() || "きのこ屋";
+      setupStep = 2; renderSetup();
+    });
+    document.getElementById("setupBack").addEventListener("click", function(){ setupStep = 0; renderSetup(); });
+  }else{
+    title.textContent = "開業の準備（3/3）開業の手続き";
+    var html = "<p>実際に店を開く時の流れです。4つとも済ませたら開業できます。</p>";
+    PROCEDURES.forEach(function(p, i){
+      html += "<button class='check"+(procDone[i]?" done":"")+"' data-i='"+i+"'><span class='box'>"+(procDone[i]?"✓":"")+"</span><span><b>"+p.t+"</b><br><span class='note'>"+p.d+"</span></span></button>";
+    });
+    html += "<p class='note'>所持金 ¥3,000／おにぎり×2／カゴ（10個まで）を持ってスタートします。</p>"+
+      "<div class='row'><button class='go' id='setupGo'>開業する！</button><button id='setupBack'>もどる</button></div>";
+    body.innerHTML = html;
+    body.querySelectorAll(".check").forEach(function(c){
+      c.addEventListener("click", function(){
+        var i = +c.dataset.i; procDone[i] = true; renderSetup();
+      });
+    });
+    document.getElementById("setupGo").disabled = !procDone.every(Boolean);
+    document.getElementById("setupGo").addEventListener("click", function(){
+      save(); snapshot(); startDay(false);
+      eventModal("開業！", "「"+esc(S.shopName)+"」が開業しました。<br>まずは山へキノコを採りに行きましょう。");
+    });
+    document.getElementById("setupBack").addEventListener("click", function(){ setupStep = 1; renderSetup(); });
+  }
+}
+
+/* ============ 朝の画面・1日の流れ ============ */
+var WEATHERS = [
+ {name:"晴れ", spots:5, drain:1, note:"よく晴れています。キノコは控えめ。"},
+ {name:"曇り", spots:6, drain:1, note:"曇り空。キノコ日和です。"},
+ {name:"雨あがり", spots:8, drain:1, note:"昨夜の雨で、キノコがよく出ています。"},
+ {name:"雨", spots:8, drain:2, note:"雨です。キノコは多いけれど、足元が悪く体力を消耗します。"}
+];
+var weather = WEATHERS[0];
+var daySales = null;
+function startDay(fromContinue){
+  snapshot();
+  var logs = [];
+  /* 保健所・苦情イベント */
+  if(S.pendingPoison.length){
+    var names = S.pendingPoison.map(function(id){
+      var nm = S.named[id] || "キノコ"; S.known[id] = true;
+      return "「"+nm+"」（実は "+byId(id).name+"）";
+    });
+    S.poisonCount++;
+    var penalty, extra = "";
+    if(S.poisonCount===1){ penalty = 15; }
+    else if(S.poisonCount===2){ penalty = 25; S.closedDays = Math.max(S.closedDays,1); extra = "<br>今日は営業停止です。"; }
+    else { penalty = 40; S.closedDays = Math.max(S.closedDays,2); extra = "<br>2日間の営業停止です。"; }
+    S.rep = Math.max(0, S.rep - penalty);
+    S.pendingPoison = [];
+    save();
+    eventModal("保健所が来た！",
+      "昨日売った "+names.join("、")+" を食べたお客さんが病院に運ばれました。<br>保健所の指導：同定できないキノコを売ってはいけません。<br><b>評判 -"+penalty+"</b>"+extra+
+      "<br><span class='note'>その種類は「同定済み」として記録されました。山で見つけた時に分かるようになります。</span>",
+      function(){ afterEvent(); });
+    renderDay(logs);
+    return;
+  }
+  if(S.pendingComplaint){
+    var cid = S.pendingComplaint;
+    S.pendingComplaint = false; S.rep = Math.max(0, S.rep - 5);
+    if(cid && byId(cid)){ S.known[cid] = true; }
+    save();
+    eventModal("苦情が来た", "昨日売った「"+esc(S.named[cid]||"キノコ")+"」（実は "+(byId(cid)?esc(byId(cid).name):"")+"）を買ったお客さんから「お腹の調子が悪くなった」と連絡がありました。<br><b>評判 -5</b><br><span class='note'>要注意のキノコだったようです。その種類は「同定済み」になりました。</span>",
+      function(){ afterEvent(); });
+    renderDay(logs);
+    return;
+  }
+  afterEvent(fromContinue);
+}
+function afterEvent(){
+  if(S.rep<=0){ gameOver("閉店", "評判が地に落ちて、「"+esc(S.shopName)+"」は店を畳むことになりました…。<br>記録："+S.day+"日目／総売上 ¥"+S.totalSales.toLocaleString(), false); return; }
+  weather = WEATHERS[Math.floor(Math.random()*WEATHERS.length)];
+  renderDay();
+}
+function renderDay(){
+  show("scrDay");
+  document.getElementById("dayStatus").innerHTML = statusHtml();
+  document.getElementById("dayTitle").textContent = S.day + "日目 ― " + S.shopName;
+  document.getElementById("dayWeather").textContent = "天気：" + weather.name + " ― " + weather.note;
+  var log = [];
+  log.push(esc(S.heroName) + "さん、おはようございます。");
+  if(S.closedDays>0) log.push("今日は営業停止中です（あと "+S.closedDays+" 日）。山には行けます。");
+  if(invCount()>0) log.push("カゴには "+invCount()+" 個のキノコがあります。");
+  document.getElementById("dayLog").innerHTML = log.join("<br>");
+  var ch = document.getElementById("dayChoices"); ch.innerHTML = "";
+  function addBtn(label, cls, fn, disabled){
+    var b = document.createElement("button"); b.textContent = label;
+    if(cls) b.className = cls; b.disabled = !!disabled;
+    b.addEventListener("click", fn); ch.appendChild(b);
+  }
+  addBtn("⛰ 山へキノコ採りに行く", "primary", startMountain);
+  addBtn("🎒 補給品を買う（おにぎり ¥150／栄養ドリンク ¥300）", "", buySupplies);
+  addBtn("🏠 店を開ける（在庫 "+invCount()+" 個）", "", function(){ renderSort(); },
+    invCount()===0 || S.closedDays>0);
+  addBtn("💤 今日は休業する（翌日へ）", "", function(){
+    if(S.closedDays>0) S.closedDays--;
+    S.day++; save(); startDay(false);
+  });
+}
+function buySupplies(){
+  var old = document.getElementById("supplyRow"); if(old) old.remove();
+  var text = "おにぎり（体力+40）¥150：現在 "+S.supplies.onigiri+" 個<br>栄養ドリンク（体力+70）¥300：現在 "+S.supplies.drink+" 個<br>所持金 ¥"+S.money.toLocaleString();
+  eventModal("補給品", text + "<br><br>買いますか？", null);
+  var ok = document.getElementById("btnEventOk"); ok.textContent = "閉じる";
+  var card = ok.closest(".card");
+  var row = document.createElement("div"); row.className = "row"; row.style.marginTop = "8px"; row.id = "supplyRow";
+  var b1 = document.createElement("button"); b1.textContent = "おにぎりを買う";
+  b1.disabled = S.money < 150;
+  b1.addEventListener("click", function(){ S.money -= 150; S.supplies.onigiri++; save(); buySupplies(); });
+  var b2 = document.createElement("button"); b2.textContent = "ドリンクを買う";
+  b2.disabled = S.money < 300;
+  b2.addEventListener("click", function(){ S.money -= 300; S.supplies.drink++; save(); buySupplies(); });
+  row.appendChild(b1); row.appendChild(b2); card.appendChild(row);
+  ok.onclick = function(){
+    document.getElementById("eventModal").classList.add("hidden");
+    row.remove(); ok.textContent = "分かった"; renderDay();
+  };
+}
+
+/* ============ 山（キノコ採り） ============ */
+var MT = null;
+var TILE = 32, MW = 12, MH = 9;
+function startMountain(){
+  MT = { px:1, py:7, stamina:100, time:120, spots:[], over:false, timer:null };
+  var blocked = {};
+  for(var i=0;i<14;i++){
+    var x = Math.floor(Math.random()*MW), y = Math.floor(Math.random()*MH);
+    if((x===1&&y===7)) continue;
+    blocked[x+","+y] = Math.random()<0.75 ? "tree" : "rock";
+  }
+  MT.blocked = blocked;
+  var poolSp = [];
+  MUSHROOMS.forEach(function(m){
+    var w = m.edibility==="edible" ? (BASE_PRICE[m.id]>=900?2:6) : (m.edibility==="caution"?3:5);
+    for(var j=0;j<w;j++) poolSp.push(m.id);
+  });
+  var n = weather.spots;
+  var tries = 0;
+  while(MT.spots.length<n && tries<200){
+    tries++;
+    var sx = Math.floor(Math.random()*MW), sy = Math.floor(Math.random()*MH);
+    if(blocked[sx+","+sy] || (sx===1&&sy===7)) continue;
+    if(MT.spots.some(function(s){return s.x===sx&&s.y===sy;})) continue;
+    MT.spots.push({x:sx, y:sy, id: poolSp[Math.floor(Math.random()*poolSp.length)], taken:false});
+  }
+  show("scrMountain");
+  mtLog("山に入りました。キノコの気配は "+MT.spots.length+" か所。夕方（時間0）までに下りましょう。");
+  drawMountain(); updateMtHud();
+  MT.timer = setInterval(mtTick, 2000);
+}
+function mtTick(){
+  if(!MT || MT.over) return;
+  MT.time--;
+  if(weather.drain===2) drainStamina(1);       /* 雨の日は時間経過でも消耗 */
+  if(MT.time%2===0) drainStamina(1);           /* 通常の時間経過の消耗 */
+  if(MT && !MT.over && MT.time<=0){ endMountain("夕方になりました。暗くなる前に下山します。"); return; }
+  updateMtHud();
+}
+function drainStamina(v){
+  if(!MT || MT.over) return;
+  MT.stamina -= v;
+  if(MT.stamina<=0){ MT.stamina = 0; deadEnd(); }
+  updateMtHud();
+}
+function updateMtHud(){
+  if(!MT) return;
+  document.getElementById("mtStatus").innerHTML =
+    "<span>山の中</span><span>時間 <b>"+MT.time+"</b></span><span>カゴ <b>"+invCount()+"</b>/10</span>"+
+    "<span>おにぎり <b>"+S.supplies.onigiri+"</b></span><span>ドリンク <b>"+S.supplies.drink+"</b></span>";
+  var g = document.getElementById("staminaGauge");
+  g.querySelector("div").style.width = MT.stamina + "%";
+  g.classList.toggle("low", MT.stamina<=30);
+  document.getElementById("mtInfo").textContent = "体力 " + MT.stamina + " / 100（歩くたび-1、時間でも少しずつ減ります）";
+}
+function mtLog(t){
+  var el = document.getElementById("mtLog");
+  el.innerHTML = t + (el.innerHTML ? "<br>" + el.innerHTML : "");
+}
+function drawMountain(){
+  var cv = document.getElementById("mtCanvas"), ctx = cv.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+  for(var y=0;y<MH;y++) for(var x=0;x<MW;x++){
+    ctx.fillStyle = (x+y)%2 ? "#7ab85c" : "#83c165";
+    ctx.fillRect(x*TILE, y*TILE, TILE, TILE);
+  }
+  Object.keys(MT.blocked).forEach(function(k){
+    var p = k.split(","), x=+p[0], y=+p[1];
+    if(MT.blocked[k]==="tree"){
+      ctx.fillStyle = "#5d4028"; ctx.fillRect(x*TILE+13, y*TILE+16, 6, 12);
+      ctx.fillStyle = "#2e7d32"; ctx.fillRect(x*TILE+4, y*TILE+2, 24, 18);
+      ctx.fillStyle = "#43a047"; ctx.fillRect(x*TILE+8, y*TILE+5, 16, 12);
+    }else{
+      ctx.fillStyle = "#9a9a92"; ctx.fillRect(x*TILE+5, y*TILE+12, 22, 14);
+      ctx.fillStyle = "#b5b5ac"; ctx.fillRect(x*TILE+9, y*TILE+8, 13, 8);
+    }
+  });
+  MT.spots.forEach(function(s){
+    if(s.taken) return;
+    var cx = s.x*TILE+16, cy = s.y*TILE+20;
+    ctx.fillStyle = "#fff3b0"; ctx.fillRect(cx-11, cy-13, 22, 5); /* 光 */
+    ctx.fillStyle = "#e8e0c8"; ctx.fillRect(cx-3, cy-2, 6, 9);
+    ctx.fillStyle = "#c0392b"; ctx.fillRect(cx-9, cy-9, 18, 8);
+    ctx.fillStyle = "#e74c3c"; ctx.fillRect(cx-9, cy-9, 18, 3);
+  });
+  var hero = HEROES[S.hero];
+  var spr = spriteCanvas(hero.kind, hero.pal, 2);
+  ctx.drawImage(spr, MT.px*TILE, MT.py*TILE);
+  /* 入口マーク */
+  ctx.fillStyle = "#26221c"; ctx.fillRect(1*TILE+4, 8*TILE+22, 24, 6);
+}
+function movePlayer(dx, dy){
+  if(!MT || MT.over) return;
+  var nx = MT.px+dx, ny = MT.py+dy;
+  if(nx<0||ny<0||nx>=MW||ny>=MH) return;
+  if(MT.blocked[nx+","+ny]){ mtLog("そこには進めません。"); return; }
+  MT.px = nx; MT.py = ny;
+  drainStamina(1);
+  drawMountain();
+  var spot = MT.spots.find(function(s){ return !s.taken && s.x===nx && s.y===ny; });
+  if(spot) openEncounter(spot);
+}
+document.querySelectorAll(".dpad button[data-dx]").forEach(function(b){
+  b.addEventListener("click", function(){ movePlayer(+b.dataset.dx, +b.dataset.dy); });
+});
+document.addEventListener("keydown", function(e){
+  if(document.getElementById("scrMountain").classList.contains("hidden")) return;
+  if(!document.getElementById("photoModal").classList.contains("hidden")) return;
+  var map = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]};
+  if(map[e.key]){ e.preventDefault(); movePlayer(map[e.key][0], map[e.key][1]); }
+});
+document.getElementById("btnMtCenter").addEventListener("click", function(){
+  if(!MT || MT.over) return; MT.time = Math.max(0, MT.time-2); drainStamina(1); mtLog("少し立ち止まって様子を見た。");
+});
+document.getElementById("btnRest").addEventListener("click", function(){
+  if(!MT || MT.over) return;
+  MT.time = Math.max(0, MT.time-15);
+  MT.stamina = Math.min(100, MT.stamina+22);
+  mtLog("休憩した。体力+22（時間は進んだ）。");
+  if(MT.time<=0){ endMountain("夕方になりました。暗くなる前に下山します。"); return; }
+  updateMtHud();
+});
+document.getElementById("btnSupply").addEventListener("click", function(){
+  if(!MT || MT.over) return;
+  if(S.supplies.onigiri>0){ S.supplies.onigiri--; MT.stamina = Math.min(100, MT.stamina+40); mtLog("おにぎりを食べた。体力+40。"); }
+  else if(S.supplies.drink>0){ S.supplies.drink--; MT.stamina = Math.min(100, MT.stamina+70); mtLog("栄養ドリンクを飲んだ。体力+70。"); }
+  else { mtLog("補給品がありません。"); return; }
+  save(); updateMtHud();
+});
+document.getElementById("btnGoHome").addEventListener("click", function(){
+  if(!MT || MT.over) return;
+  endMountain("山を下りました。");
+});
+function endMountain(msg){
+  if(MT.timer) clearInterval(MT.timer);
+  MT.over = true; save();
+  eventModal("下山", msg + "<br>カゴの中身は " + invCount() + " 個です。", function(){ renderSort(); });
+}
+function deadEnd(){
+  if(MT.timer) clearInterval(MT.timer);
+  MT.over = true;
+  gameOver("デッドエンド…", esc(S.heroName) + "さんは山の中で体力が尽きて倒れてしまいました。<br>山は甘くありません。体力の残りと時間配分が命綱です。", true);
+}
+function gameOver(title, text, canRetry){
+  show("scrOver");
+  document.getElementById("overTitle").textContent = title;
+  document.getElementById("overText").innerHTML = text;
+  document.getElementById("btnRetryDay").classList.toggle("hidden", !canRetry);
+  if(!canRetry){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
+}
+document.getElementById("btnRetryDay").addEventListener("click", function(){
+  if(daySnap){ S = JSON.parse(daySnap); save(); startDay(true); }
+});
+document.getElementById("btnToTitle").addEventListener("click", function(){ show("scrTitle"); });
+
+/* ============ 発見・収穫・命名 ============ */
+var curSpot = null, zoomScale = 1, panX = 0, panY = 0;
+function openEncounter(spot){
+  curSpot = spot;
+  var m = byId(spot.id);
+  var img = document.getElementById("zoomImg");
+  img.src = m.img || "";
+  img.style.display = m.img ? "" : "none";
+  zoomScale = 1; panX = 0; panY = 0; applyZoom();
+  document.getElementById("observeNote").innerHTML =
+    "観察メモ ― 季節：" + esc(m.season) + "／生える場所：" + esc(m.habitat) +
+    "<br><span class='note'>写真をよく見て判断しよう。分からない時は図鑑で見比べること。</span>";
+  var known = document.getElementById("knownNote");
+  if(S.known[spot.id]){
+    known.innerHTML = "📌 同定済み：これは <b>" + esc(m.name) + "</b>（" + (m.edibility==="edible"?"食用":(m.edibility==="poison"?"毒":"要注意")) + "）だと分かっています。";
+  }else if(S.named[spot.id]){
+    known.innerHTML = "前につけた名前：「<b>" + esc(S.named[spot.id]) + "</b>」";
+  }else{
+    known.innerHTML = "初めて見つける種類のようです。";
+  }
+  document.getElementById("photoModal").classList.remove("hidden");
+}
+function applyZoom(){
+  var img = document.getElementById("zoomImg");
+  img.style.width = (100*zoomScale) + "%";
+  img.style.transform = "translate(calc(-50% + "+panX+"px), calc(-50% + "+panY+"px))";
+}
+document.querySelectorAll("[data-zoom]").forEach(function(b){
+  b.addEventListener("click", function(){ zoomScale = +b.dataset.zoom; panX = 0; panY = 0; applyZoom(); });
+});
+(function(){
+  var box = document.getElementById("zoomBox"), drag = null;
+  box.addEventListener("pointerdown", function(e){ drag = {x:e.clientX-panX, y:e.clientY-panY}; box.setPointerCapture(e.pointerId); });
+  box.addEventListener("pointermove", function(e){ if(!drag) return; panX = e.clientX-drag.x; panY = e.clientY-drag.y; applyZoom(); });
+  box.addEventListener("pointerup", function(){ drag = null; });
+})();
+document.getElementById("btnLeave").addEventListener("click", function(){
+  document.getElementById("photoModal").classList.add("hidden");
+  mtLog("そっとしておいた。");
+});
+document.getElementById("btnHarvest").addEventListener("click", function(){
+  if(!curSpot) return;
+  if(invCount()>=10){ eventModal("カゴがいっぱい", "カゴは10個までです。下山して売るか、仕分けで捨てましょう。"); return; }
+  document.getElementById("photoModal").classList.add("hidden");
+  var id = curSpot.id;
+  if(S.named[id]){ doHarvest(id); return; }
+  var m = byId(id);
+  document.getElementById("nameInput").value = defaultName(m);
+  document.getElementById("nameModal").classList.remove("hidden");
+});
+document.getElementById("btnNameOk").addEventListener("click", function(){
+  if(!curSpot) return;
+  var v = document.getElementById("nameInput").value.trim();
+  if(!v){ eventModal("名前が空です", "何か名前をつけてください。"); return; }
+  S.named[curSpot.id] = v;
+  document.getElementById("nameModal").classList.add("hidden");
+  doHarvest(curSpot.id);
+});
+function doHarvest(id){
+  if(!S.inv[id]) S.inv[id] = {count:0};
+  S.inv[id].count++;
+  if(curSpot) curSpot.taken = true;
+  save();
+  mtLog("「" + S.named[id] + "」を収穫した。（カゴ " + invCount() + "/10）");
+  drawMountain(); updateMtHud();
+  curSpot = null;
+}
+
+/* ============ 仕分け ============ */
+function renderSort(){
+  show("scrSort");
+  document.getElementById("sortStatus").innerHTML = statusHtml();
+  var list = document.getElementById("sortList"); list.innerHTML = "";
+  var ids = Object.keys(S.inv).filter(function(k){ return S.inv[k].count>0; });
+  if(!ids.length) list.innerHTML = "<p class='note'>カゴは空です。</p>";
+  ids.forEach(function(id){
+    var m = byId(id);
+    var d = document.createElement("div"); d.className = "item";
+    var html = (m.img ? "<img src='"+m.img+"' alt=''>" : "") +
+      "<div class='grow'><input type='text' value='"+esc(S.named[id]||"")+"' maxlength='20'>"+
+      "<div class='note'>"+S.inv[id].count+" 個" + (S.known[id] ? "／同定済み："+esc(m.name) : "") + "</div></div>"+
+      "<button class='rename'>名前を変える</button><button class='discard'>1個捨てる</button>";
+    d.innerHTML = html;
+    var inp = d.querySelector("input");
+    d.querySelector(".rename").addEventListener("click", function(){
+      var v = inp.value.trim(); if(!v) return;
+      S.named[id] = v; save(); mtLogSort("名前を「"+v+"」に変えました。"); renderSort();
+    });
+    d.querySelector(".discard").addEventListener("click", function(){
+      S.inv[id].count--; if(S.inv[id].count<=0) delete S.inv[id];
+      save(); renderSort();
+    });
+    d.querySelector("img").addEventListener("click", function(){ openPhotoOnly(m); });
+    list.appendChild(d);
+  });
+}
+function mtLogSort(){ /* 仕分け画面では簡易通知 */ }
+function openPhotoOnly(m){
+  curSpot = null;
+  var img = document.getElementById("zoomImg");
+  img.src = m.img || ""; img.style.display = m.img ? "" : "none";
+  zoomScale = 1; panX = 0; panY = 0; applyZoom();
+  document.getElementById("observeNote").textContent = "季節：" + m.season + "／生える場所：" + m.habitat;
+  document.getElementById("knownNote").textContent = S.known[m.id] ? "同定済み：" + m.name : "";
+  document.getElementById("btnHarvest").classList.add("hidden");
+  document.getElementById("btnLeave").textContent = "閉じる";
+  document.getElementById("photoModal").classList.remove("hidden");
+  document.getElementById("btnLeave").onclick = function(){
+    document.getElementById("photoModal").classList.add("hidden");
+    document.getElementById("btnHarvest").classList.remove("hidden");
+    document.getElementById("btnLeave").textContent = "そっとしておく";
+    document.getElementById("btnLeave").onclick = null;
+  };
+}
+document.getElementById("btnToArrange").addEventListener("click", function(){
+  if(S.closedDays>0){ eventModal("営業停止中", "今日は営業停止です。店は開けません。"); return; }
+  if(invCount()===0){ eventModal("在庫がありません", "売るものがありません。山で採ってきましょう。"); return; }
+  renderArrange();
+});
+document.getElementById("btnSkipShop").addEventListener("click", function(){
+  if(S.closedDays>0) S.closedDays--;
+  S.day++; save(); startDay(false);
+});
+
+/* ============ 品並べ ============ */
+var arrange = {}; /* id -> {qty, price} */
+function renderArrange(){
+  show("scrArrange");
+  document.getElementById("arrStatus").innerHTML = statusHtml();
+  var list = document.getElementById("arrList"); list.innerHTML = "";
+  Object.keys(S.inv).filter(function(k){ return S.inv[k].count>0; }).forEach(function(id){
+    var m = byId(id);
+    if(!arrange[id]) arrange[id] = {qty:S.inv[id].count, price: basePrice(m)};
+    var d = document.createElement("div"); d.className = "item";
+    d.innerHTML = (m.img ? "<img src='"+m.img+"' alt=''>" : "") +
+      "<div class='grow'><b>"+esc(S.named[id]||"")+"</b> <span class='note'>在庫 "+S.inv[id].count+" 個／ラベル：国内産・山採り</span>"+
+      "<div class='row' style='margin-top:6px'><label>売る個数 <input type='number' class='q' min='0' max='"+S.inv[id].count+"' value='"+arrange[id].qty+"'></label>"+
+      "<label>値段 ¥<input type='number' class='p' min='10' step='10' value='"+arrange[id].price+"'></label></div></div>";
+    var q = d.querySelector(".q"), p = d.querySelector(".p");
+    q.addEventListener("change", function(){ arrange[id].qty = Math.max(0, Math.min(S.inv[id].count, +q.value||0)); });
+    p.addEventListener("change", function(){ arrange[id].price = Math.max(10, +p.value||10); });
+    list.appendChild(d);
+  });
+}
+document.getElementById("btnBackSort").addEventListener("click", renderSort);
+document.getElementById("btnOpen").addEventListener("click", function(){
+  var any = Object.keys(arrange).some(function(k){ return arrange[k].qty>0 && S.inv[k]; });
+  if(!any){ eventModal("品物がありません", "売る個数がすべて0です。"); return; }
+  startShop();
+});
+
+/* ============ お店 ============ */
+var SHOP = null;
+function startShop(){
+  SHOP = { stock:{}, soldMoney:0, soldCount:0, poisonSold:[], cautionSold:false, timeLeft:75, timer:null, custTimer:null, over:false };
+  Object.keys(arrange).forEach(function(id){
+    if(arrange[id].qty>0 && S.inv[id]){
+      SHOP.stock[id] = {qty: arrange[id].qty, price: arrange[id].price};
+      S.inv[id].count -= arrange[id].qty;
+      if(S.inv[id].count<=0) delete S.inv[id];
+    }
+  });
+  arrange = {};
+  show("scrShop");
+  document.getElementById("shopSign").textContent = "🏠 " + S.shopName;
+  document.getElementById("shopFloor").innerHTML = "";
+  shopLog("開店しました！ 閉店まで "+SHOP.timeLeft+" 秒。");
+  renderShelf(); updateShopHud();
+  SHOP.timer = setInterval(function(){
+    if(SHOP.over) return;
+    SHOP.timeLeft--;
+    if(SHOP.timeLeft<=0){ closeShop("閉店時間になりました。"); return; }
+    if(totalStock()===0){ closeShop("品物がなくなりました。完売です！"); return; }
+    updateShopHud();
+  }, 1000);
+  spawnCustomer();
+}
+function totalStock(){
+  return Object.keys(SHOP.stock).reduce(function(a,k){ return a + SHOP.stock[k].qty; }, 0);
+}
+function updateShopHud(){
+  document.getElementById("shopStatus").innerHTML =
+    "<span>閉店まで <b>"+SHOP.timeLeft+"</b> 秒</span><span>売上 <b>¥"+SHOP.soldMoney.toLocaleString()+"</b></span>"+
+    "<span>在庫 <b>"+totalStock()+"</b> 個</span><span>評判 <b>"+S.rep+"</b></span>";
+}
+function renderShelf(){
+  var shelf = document.getElementById("shelf"); shelf.innerHTML = "";
+  Object.keys(SHOP.stock).forEach(function(id){
+    var m = byId(id), st = SHOP.stock[id];
+    var d = document.createElement("div"); d.className = "goods";
+    d.innerHTML = (m.img ? "<img src='"+m.img+"' alt=''>" : "") +
+      "<div><b>"+esc(S.named[id]||"")+"</b></div><div>¥"+st.price.toLocaleString()+"</div>"+
+      "<div class='note'>残り "+st.qty+" 個／国内産・山採り</div>";
+    shelf.appendChild(d);
+  });
+  if(!Object.keys(SHOP.stock).length) shelf.innerHTML = "<p class='note'>売り場は空です。</p>";
+}
+function shopLog(t){
+  var el = document.getElementById("shopLog");
+  el.innerHTML = t + (el.innerHTML ? "<br>" + el.innerHTML : "");
+}
+function spawnCustomer(){
+  if(!SHOP || SHOP.over) return;
+  SHOP.custTimer = setTimeout(spawnCustomer, 3000 + Math.random()*3000);
+  if(totalStock()===0) return;
+  var floor = document.getElementById("shopFloor");
+  var kind = ["girl","young","old"][Math.floor(Math.random()*3)];
+  var pal = CUST_PALS[Math.floor(Math.random()*CUST_PALS.length)];
+  var wrap = document.createElement("span"); wrap.className = "cust";
+  wrap.appendChild(spriteImg(kind, pal, ""));
+  floor.appendChild(wrap);
+  while(floor.children.length>6) floor.removeChild(floor.firstChild);
+  /* 買うかどうか */
+  var ids = Object.keys(SHOP.stock).filter(function(k){ return SHOP.stock[k].qty>0; });
+  if(!ids.length) return;
+  var id = ids[Math.floor(Math.random()*ids.length)];
+  var m = byId(id), st = SHOP.stock[id], base = basePrice(m);
+  var ratio = st.price / base;
+  var buy = ratio<=1.3 ? true : (Math.random()<0.4);
+  var bubble = document.createElement("span"); bubble.className = "bubble";
+  if(buy){
+    var qty = (ratio<=0.9 && st.qty>=2 && Math.random()<0.4) ? 2 : 1;
+    st.qty -= qty;
+    SHOP.soldMoney += st.price * qty; SHOP.soldCount += qty;
+    if(m.edibility==="poison") SHOP.poisonSold.push(id);
+    if(m.edibility==="caution" && Math.random()<0.35) SHOP.cautionSold = id;
+    bubble.textContent = "「"+(S.named[id]||"")+"」を"+(qty>1?qty+"個":"")+"ください！";
+    shopLog("「"+(S.named[id]||"")+"」が "+qty+" 個売れました（¥"+(st.price*qty).toLocaleString()+"）。");
+  }else{
+    bubble.textContent = "高いなあ…";
+  }
+  wrap.appendChild(bubble);
+  setTimeout(function(){ if(bubble.parentNode) bubble.remove(); }, 2600);
+  renderShelf(); updateShopHud();
+  if(totalStock()===0) closeShop("品物がなくなりました。完売です！");
+}
+document.getElementById("btnClose").addEventListener("click", function(){ closeShop("店じまいしました。"); });
+function closeShop(reason){
+  if(!SHOP || SHOP.over) return;
+  SHOP.over = true;
+  clearInterval(SHOP.timer); clearTimeout(SHOP.custTimer);
+  /* 売れ残りは在庫に戻す */
+  Object.keys(SHOP.stock).forEach(function(id){
+    if(SHOP.stock[id].qty>0){
+      if(!S.inv[id]) S.inv[id] = {count:0};
+      S.inv[id].count += SHOP.stock[id].qty;
+    }
+  });
+  S.money += SHOP.soldMoney; S.totalSales += SHOP.soldMoney;
+  daySales = {money: SHOP.soldMoney, count: SHOP.soldCount, reason: reason,
+    poison: SHOP.poisonSold.slice(), caution: SHOP.cautionSold, soldOut: totalStock()===0};
+  if(daySales.soldOut && daySales.count>0){ S.rep = Math.min(100, S.rep+2); }
+  if(daySales.poison.length){ S.pendingPoison = daySales.poison; }
+  if(daySales.caution){ S.pendingComplaint = daySales.caution; }
+  save();
+  show("scrResult");
+  var lines = [reason, "売上：¥"+daySales.money.toLocaleString()+"（"+daySales.count+" 個）"];
+  if(daySales.soldOut && daySales.count>0) lines.push("完売！ 評判 +2");
+  if(daySales.poison.length) lines.push("…なんだか胸騒ぎがします。");
+  lines.push("所持金：¥"+S.money.toLocaleString()+"／評判："+S.rep);
+  document.getElementById("resultLog").innerHTML = lines.join("<br>");
+  SHOP = null;
+}
+document.getElementById("btnNextDay").addEventListener("click", function(){
+  if(S.closedDays>0) S.closedDays--;
+  S.day++; save(); startDay(false);
+});
+
+/* ============ 初期化 ============ */
+(function init(){
+  var s = load();
+  document.getElementById("btnContinue").disabled = !(s && s.started);
+  show("scrTitle");
+})();
+})();
+</script>
+</body>
+</html>
