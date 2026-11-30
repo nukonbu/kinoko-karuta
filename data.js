@@ -26,7 +26,7 @@ const MUSHROOMS = [
     clue: "茶色い傘に白い綿毛、枯れ木に育つ味の王様",
     lookalike: "ツキヨタケ（毒）と間違えないこと。ツキヨタケはひだが暗闇で光り、軸の根元に黒いシミがある。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Shiitakegrowing.jpg/800px-Shiitakegrowing.jpg", author: "frankenstoen", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg"
+    img: "images/shiitake.jpg", author: "frankenstoen", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg"
   },
   {
     id: "maitake", name: "マイタケ", scientific: "Grifola frondosa",
@@ -35,7 +35,7 @@ const MUSHROOMS = [
     clue: "大木の根元に灰色の花束、見つければ踊る",
     lookalike: "よく似た毒キノコは少ないが、古くなったものは食あたりする。",
     regions: ["北海道", "東北", "関東", "中部", "近畿"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Maitake.jpg/800px-Maitake.jpg", author: "Therewillbesixmushrooms", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Maitake.jpg"
+    img: "images/maitake.jpg", author: "Therewillbesixmushrooms", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Maitake.jpg"
   },
   {
     id: "enokitake", name: "エノキタケ", scientific: "Flammulina velutipes",
@@ -44,7 +44,7 @@ const MUSHROOMS = [
     clue: "雪の中でも出る茶色い傘、根元は黒いビロード",
     lookalike: "猛毒のドクササコや、ヒメアジロガサ（毒）と生える場所が重なる。枯れ木のキノコは一つずつ確かめること。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flammulina_velutipes.JPG/800px-Flammulina_velutipes.JPG", author: "Archenzo", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Flammulina_velutipes.JPG"
+    img: "images/enokitake.jpg", author: "Archenzo", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Flammulina_velutipes.JPG"
   },
   {
     id: "nameko", name: "ナメコ", scientific: "Pholiota microspora",
@@ -53,7 +53,7 @@ const MUSHROOMS = [
     clue: "つやつやのぬめり傘、ブナの枯れ木の秋の味",
     lookalike: "ニガクリタケ（毒）はぬめりがなく苦い。枯れ木に群生する茶色いキノコは要注意。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Pholiota_microspora_2.JPG/800px-Pholiota_microspora_2.JPG", author: "Qwert1234", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Pholiota_microspora_2.JPG"
+    img: "images/nameko.jpg", author: "Qwert1234", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Pholiota_microspora_2.JPG"
   },
   {
     id: "hiratake", name: "ヒラタケ", scientific: "Pleurotus ostreatus",
@@ -62,7 +62,7 @@ const MUSHROOMS = [
     clue: "枯れ木に重なる灰色の棚、ひだは軸へ流れ落ちる",
     lookalike: "ツキヨタケ（毒）は色が似ることがあるが、ひだが光ることと、肉に黒いシミがあることで見分ける。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Pleurotus_ostreatus_JPG7.jpg/800px-Pleurotus_ostreatus_JPG7.jpg", author: "Jean-Pol GRANDMONT", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Pleurotus_ostreatus_JPG7.jpg"
+    img: "images/hiratake.jpg", author: "Jean-Pol GRANDMONT", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Pleurotus_ostreatus_JPG7.jpg"
   },
   {
     id: "matsutake", name: "マツタケ", scientific: "Tricholoma matsutake",
@@ -71,7 +71,7 @@ const MUSHROOMS = [
     clue: "香りで分かる秋の王、アカマツ林の地面から",
     lookalike: "マツタケモドキ（可食だが別種）や、ニセマツタケなど近縁種がある。香りの弱いものは疑うこと。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Matsutake.jpg/800px-Matsutake.jpg", author: "Tomomarusan", license: "CC BY 2.5", source: "https://commons.wikimedia.org/wiki/File:Matsutake.jpg"
+    img: "images/matsutake.jpg", author: "Tomomarusan", license: "CC BY 2.5", source: "https://commons.wikimedia.org/wiki/File:Matsutake.jpg"
   },
   {
     id: "honshimeji", name: "ホンシメジ", scientific: "Lyophyllum shimeji",
@@ -80,7 +80,7 @@ const MUSHROOMS = [
     clue: "味で名高い灰色の傘、歯切れのよさが自慢",
     lookalike: "猛毒ではないがクサウラベニタケ（毒）と紛らわしい。ひだの色（ピンク味を帯びる）で見分ける。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Lyophyllum_shimeji.jpg/800px-Lyophyllum_shimeji.jpg", author: "Kuha455405", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lyophyllum_shimeji.jpg"
+    img: "images/honshimeji.jpg", author: "Kuha455405", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lyophyllum_shimeji.jpg"
   },
   {
     id: "kuritake", name: "クリタケ", scientific: "Hypholoma lateritium",
@@ -89,7 +89,7 @@ const MUSHROOMS = [
     clue: "栗色の傘が株立ちに、切り株の秋の顔",
     lookalike: "ニガクリタケ（毒）は傘が黄色味が強く、かじると非常に苦い。色味と苦味で見分ける。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/HypholomaSublateritium.jpg/800px-HypholomaSublateritium.jpg", author: "Archenzo", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:HypholomaSublateritium.jpg"
+    img: "images/kuritake.jpg", author: "Archenzo", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:HypholomaSublateritium.jpg"
   },
   {
     id: "amitake", name: "アミタケ", scientific: "Suillus granulatus",
@@ -98,7 +98,7 @@ const MUSHROOMS = [
     clue: "松林の茶色い傘、茹でれば紫に染まる",
     lookalike: "ドクササコ（毒）は形は違うが同じ松林に出る。イグチの仲間は毒が少ないが、管孔の色を確かめること。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/K%C3%B6rnchen-R%C3%B6hrling_Suillus_granulatus_1.jpg/800px-K%C3%B6rnchen-R%C3%B6hrling_Suillus_granulatus_1.jpg", author: "Holger Krisp", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:K%C3%B6rnchen-R%C3%B6hrling_Suillus_granulatus_1.jpg"
+    img: "images/amitake.jpg", author: "Holger Krisp", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:K%C3%B6rnchen-R%C3%B6hrling_Suillus_granulatus_1.jpg"
   },
   {
     id: "hatakeshimeji", name: "ハタケシメジ", scientific: "Lyophyllum decastes",
@@ -107,7 +107,7 @@ const MUSHROOMS = [
     clue: "畑のあぜに大きな株、暮らしのそばの味",
     lookalike: "クサウラベニタケ（毒）が同じような場所に出る。ひだの色の変化（白→ピンク）を確かめる。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Lyophyllum_decastes_071012.jpg/800px-Lyophyllum_decastes_071012.jpg", author: "Sui-setz", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lyophyllum_decastes_071012.jpg"
+    img: "images/hatakeshimeji.jpg", author: "Sui-setz", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lyophyllum_decastes_071012.jpg"
   },
   {
     id: "tamagotake", name: "タマゴタケ", scientific: "Amanita caesareoides",
@@ -116,7 +116,7 @@ const MUSHROOMS = [
     clue: "卵から生まれる真っ赤な傘、黄色いひだ",
     lookalike: "ベニテングタケ（毒）は傘に白いイボが付き、ひだは白い。ドクツルタケ（猛毒）も卵から出るが全体が白い。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Amanita_caesareoides_275528.jpg/800px-Amanita_caesareoides_275528.jpg", author: "Larissa Trievweiler Pereira", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Amanita_caesareoides_275528.jpg"
+    img: "images/tamagotake.jpg", author: "Larissa Trievweiler Pereira", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Amanita_caesareoides_275528.jpg"
   },
   {
     id: "murasakishimeji", name: "ムラサキシメジ", scientific: "Lepista nuda",
@@ -125,7 +125,7 @@ const MUSHROOMS = [
     clue: "晩秋の落ち葉に淡い紫、香りの強い傘",
     lookalike: "フウセンタケの仲間には毒種があり、紫色のキノコは種類が多い。香りとひだの色を確かめる。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Lepista_nuda.jpg/800px-Lepista_nuda.jpg", author: "Archenzo", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lepista_nuda.jpg"
+    img: "images/murasakishimeji.jpg", author: "Archenzo", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lepista_nuda.jpg"
   },
   {
     id: "tsukiyotake", name: "ツキヨタケ", scientific: "Omphalotus japonicus",
@@ -134,7 +134,7 @@ const MUSHROOMS = [
     clue: "闇でひだが光る傘、裂けば根元に黒いシミ",
     lookalike: "シイタケ・ヒラタケ・ムキタケと間違えて事故になる。枯れ木の茶色いキノコは、光とシミを必ず確かめる。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Omphalotus_guepiniformis_Berk_Neda_02.jpg/800px-Omphalotus_guepiniformis_Berk_Neda_02.jpg", author: "あおもりくま", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Omphalotus_guepiniformis_Berk_Neda_02.jpg"
+    img: "images/tsukiyotake.jpg", author: "あおもりくま", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Omphalotus_guepiniformis_Berk_Neda_02.jpg"
   },
   {
     id: "dokutsurutake", name: "ドクツルタケ", scientific: "Amanita virosa",
@@ -143,7 +143,7 @@ const MUSHROOMS = [
     clue: "真っ白な死の天使、根元に袋を持つ猛毒",
     lookalike: "タマゴタケの白い幼菌や、シロオオハラタケなど白い食用菌と間違う危険。白いテングタケの仲間は絶対に食べない。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Amanita_virosa_UL_01.jpg/800px-Amanita_virosa_UL_01.jpg", author: "Cephas", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Amanita_virosa_UL_01.jpg"
+    img: "images/dokutsurutake.jpg", author: "Cephas", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Amanita_virosa_UL_01.jpg"
   },
   {
     id: "tengutake", name: "テングタケ", scientific: "Amanita pantherina",
@@ -152,7 +152,7 @@ const MUSHROOMS = [
     clue: "灰色の傘に白いイボ、名の知れた毒の顔",
     lookalike: "タマゴタケモドキなど近縁の毒種も多い。テングタケの仲間は観賞だけにするのが無難。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Pantherpilz_Amanita_pantherina.jpg/800px-Pantherpilz_Amanita_pantherina.jpg", author: "Holger Krisp", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Pantherpilz_Amanita_pantherina.jpg"
+    img: "images/tengutake.jpg", author: "Holger Krisp", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Pantherpilz_Amanita_pantherina.jpg"
   },
   {
     id: "benitengutake", name: "ベニテングタケ", scientific: "Amanita muscaria",
@@ -161,7 +161,7 @@ const MUSHROOMS = [
     clue: "絵本の赤い傘、白いイボは毒の印",
     lookalike: "タマゴタケ（食用）はひだが黄色く、傘にイボがない。色が似ても、ひだとイボで見分ける。",
     regions: ["北海道", "東北", "中部", "近畿"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Amanita_muscaria_Aberystwyth_2023.jpg/800px-Amanita_muscaria_Aberystwyth_2023.jpg", author: "Kieran Roy Powell", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg"
+    img: "images/benitengutake.jpg", author: "Kieran Roy Powell", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg"
   },
   {
     id: "kusaura", name: "クサウラベニタケ", scientific: "Entoloma rhodopolium",
@@ -170,7 +170,7 @@ const MUSHROOMS = [
     clue: "地味な灰色、ひだは白からピンクへ変わる毒",
     lookalike: "ホンシメジ・ハタケシメジ・ウラベニホテイシメジと間違えやすい。ひだのピンク化が決め手。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Entoloma_rhodopolium_947421.jpg/800px-Entoloma_rhodopolium_947421.jpg", author: "billyd", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Entoloma_rhodopolium_947421.jpg"
+    img: "images/kusaura.jpg", author: "billyd", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Entoloma_rhodopolium_947421.jpg"
   },
   {
     id: "kaentake", name: "カエンタケ", scientific: "Trichoderma cornu-damae",
@@ -179,7 +179,7 @@ const MUSHROOMS = [
     clue: "炎のような赤い棒、触ってもいけない猛毒",
     lookalike: "ベニナギナタタケ（無毒とされる）など赤い棒状のキノコがあるが、赤い棒状は近寄らないのが安全。",
     regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Podostroma_cornu-damae.jpg/800px-Podostroma_cornu-damae.jpg", author: "Kouchun", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Podostroma_cornu-damae.jpg"
+    img: "images/kaentake.jpg", author: "Kouchun", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Podostroma_cornu-damae.jpg"
   },
   {
     id: "dokusasako", name: "ドクササコ", scientific: "Paralepistopsis acromelalga",
@@ -188,7 +188,7 @@ const MUSHROOMS = [
     clue: "笹やぶの茶色い漏斗、手足を襲う遅い毒",
     lookalike: "アカハツやチチタケなど茶色い食用菌と間違える。笹やぶの茶色いキノコは特に慎重に。",
     regions: ["北海道", "東北", "中部"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Clitocybe_acromelalga_99_11_2_0002.jpg/800px-Clitocybe_acromelalga_99_11_2_0002.jpg", author: "Japonica", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Clitocybe_acromelalga_99_11_2_0002.jpg"
+    img: "images/dokusasako.jpg", author: "Japonica", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Clitocybe_acromelalga_99_11_2_0002.jpg"
   },
   {
     id: "nigakuritake", name: "ニガクリタケ", scientific: "Hypholoma fasciculare",
@@ -197,7 +197,7 @@ const MUSHROOMS = [
     clue: "黄色い株立ち、かじれば強烈な苦さの毒",
     lookalike: "クリタケ・ナメコなど枯れ木の食用菌と混生することも。黄色味の強い株立ちは避ける。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2014_Hypholoma_fasciculare.jpg/800px-2014_Hypholoma_fasciculare.jpg", author: "Kreuzschnabel", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:2014_Hypholoma_fasciculare.jpg"
+    img: "images/nigakuritake.jpg", author: "Kreuzschnabel", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:2014_Hypholoma_fasciculare.jpg"
   },
   {
     id: "oowaraitake", name: "オオワライタケ", scientific: "Gymnopilus junonius",
@@ -206,7 +206,7 @@ const MUSHROOMS = [
     clue: "大きな黄褐色の株、笑いの幻覚を呼ぶ毒",
     lookalike: "クリタケの仲間と間違えることがある。公園や庭の木の根元に出る大きな株は食べない。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Gymnopilus_junonius-02.jpg/800px-Gymnopilus_junonius-02.jpg", author: "Tony Wills", license: "CC BY 2.5", source: "https://commons.wikimedia.org/wiki/File:Gymnopilus_junonius-02.jpg"
+    img: "images/oowaraitake.jpg", author: "Tony Wills", license: "CC BY 2.5", source: "https://commons.wikimedia.org/wiki/File:Gymnopilus_junonius-02.jpg"
   },
   {
     id: "sugihiratake", name: "スギヒラタケ", scientific: "Pleurocybella porrigens",
@@ -215,7 +215,7 @@ const MUSHROOMS = [
     clue: "杉の木に白い羽、昔の食用・今は要注意",
     lookalike: "ウスヒラタケ（食用）とよく似る。スギの木に出る白いヒラタケ型は食べないのが現在の約束。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Pleurocybella_050919low.jpg/800px-Pleurocybella_050919low.jpg", author: "Strobilomyces", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Pleurocybella_050919low.jpg"
+    img: "images/sugihiratake.jpg", author: "Strobilomyces", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Pleurocybella_050919low.jpg"
   },
   {
     id: "nisekurohatsu", name: "ニセクロハツ", scientific: "Russula subnigricans",
@@ -224,7 +224,7 @@ const MUSHROOMS = [
     clue: "傷で赤く、やがて黒く染まる夏の猛毒",
     lookalike: "クロハツ（同じく毒）や、アカカバイロタケなどベニタケの仲間と紛らわしい。変色の順番が手がかり。",
     regions: ["関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Russula_subnigricans.jpg/800px-Russula_subnigricans.jpg", author: "中距離快速", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Russula_subnigricans.jpg"
+    img: "images/nisekurohatsu.jpg", author: "中距離快速", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Russula_subnigricans.jpg"
   },
   {
     id: "dokuyamadori", name: "ドクヤマドリ", scientific: "Neoboletus venenatus",
@@ -233,6 +233,6 @@ const MUSHROOMS = [
     clue: "山の赤いスポンジ裏、裂けば青く染まる毒イグチ",
     lookalike: "アカヤマドリ（食用）は管孔が黄色で変色しない。管孔の赤さと青変が決め手。",
     regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Doku_yamadori.jpg/800px-Doku_yamadori.jpg", author: "ヘブンリーブルー", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Doku_yamadori.jpg"
+    img: "images/dokuyamadori.jpg", author: "ヘブンリーブルー", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Doku_yamadori.jpg"
   }
 ];
