@@ -246,7 +246,9 @@
     }
     kCurrent = kOrder[kIdx];
     kReadText = edPrefix(kCurrent) + "。" + (kCurrent.yomi || kCurrent.clue);
+    if(!kReadText.endsWith("。")) kReadText += "。";
     if(kDir==="text"){
+      kReadText += kCurrent.name + "。";
       document.getElementById("yomiText").textContent = kReadText;
     }else{
       document.getElementById("yomiText").innerHTML = edPrefix(kCurrent) + "。このキノコの名前は？" + imgHtml(kCurrent);
