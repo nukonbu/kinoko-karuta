@@ -186,6 +186,7 @@
     return MUSHROOMS.filter(function(m){ return !r || m.regions.indexOf(r)>=0; });
   }
   function edLabel(e){ return e==="edible"?"食用":(e==="poison"?"毒":"要注意"); }
+  function edPrefix(m){ return m.edibility==="edible" ? "食べられる" : "食べられない"; }
   function imgHtml(m, cls){
     if(m.img){ return '<img class="'+(cls||"")+'" src="'+m.img+'" alt="" loading="lazy">'; }
     return '<div class="noimg">写真準備中</div>';
@@ -244,11 +245,11 @@
       return;
     }
     kCurrent = kOrder[kIdx];
-    kReadText = kCurrent.clue + "。" + kCurrent.features;
+    kReadText = edPrefix(kCurrent) + "。" + kCurrent.clue + "。" + kCurrent.features;
     if(kDir==="text"){
       document.getElementById("yomiText").textContent = kReadText;
     }else{
-      document.getElementById("yomiText").innerHTML = "このキノコの名前は？" + imgHtml(kCurrent);
+      document.getElementById("yomiText").innerHTML = edPrefix(kCurrent) + "。このキノコの名前は？" + imgHtml(kCurrent);
     }
   }
   function pickFuda(btn,m){
