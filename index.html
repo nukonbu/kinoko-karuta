@@ -36,6 +36,8 @@
   .fuda:hover{transform:translateY(-2px)}
   .fuda img{width:100%;height:130px;object-fit:cover;display:block;background:#efe9da}
   .fuda .noimg{height:130px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f1ead9,#f1ead9 10px,#ece3cd 10px,#ece3cd 20px);color:var(--muted);font-size:.85rem}
+  .fuda .nameplate{height:130px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:bold;padding:10px;line-height:1.5;color:var(--accent)}
+  .yomifuda img{max-width:100%;max-height:300px;border-radius:10px;display:block;margin:10px auto 4px;object-fit:cover}
   .fuda.taken{opacity:.25;pointer-events:none}
   .fuda.wrong{border-color:var(--poison);animation:shake .3s}
   @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -107,6 +109,11 @@
         <button id="speakBtn" class="sub">読み上げる</button>
         <button id="karutaStart">はじめから</button>
       </span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label>札の向き</label>
+      <button id="dirText" class="pick active">読み札＝文章 → 取り札＝写真</button>
+      <button id="dirPhoto" class="pick">読み札＝写真 → 取り札＝名前</button>
     </div>
     <div class="yomifuda" style="margin-top:12px">
       <div class="label">読み札</div>
@@ -180,7 +187,7 @@
   }
   function edLabel(e){ return e==="edible"?"食用":(e==="poison"?"毒":"要注意"); }
   function imgHtml(m, cls){
-    if(m.img){ return '<img class="'+(cls||"")+'" src="'+m.img+'" alt="'+m.name+'" loading="lazy">'; }
+    if(m.img){ return '<img class="'+(cls||"")+'" src="'+m.img+'" alt="" loading="lazy">'; }
     return '<div class="noimg">写真準備中</div>';
   }
 
@@ -200,7 +207,16 @@
 
   /* ===== カルタ ===== */
   var kOrder=[], kIdx=0, kScore=0, kMiss=0, kCurrent=null, kPool=[];
+  var kDir="text", kReadText="";
   var grid=document.getElementById("karutaGrid");
+  function setDir(d){
+    kDir=d;
+    document.getElementById("dirText").classList.toggle("active", d==="text");
+    document.getElementById("dirPhoto").classList.toggle("active", d==="photo");
+    startKaruta();
+  }
+  document.getElementById("dirText").addEventListener("click", function(){ setDir("text"); });
+  document.getElementById("dirPhoto").addEventListener("click", function(){ setDir("photo"); });
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
   function startKaruta(){
     kPool = shuffle(pool().slice());
@@ -210,7 +226,7 @@
     kPool.forEach(function(m){
       var b=document.createElement("button");
       b.className="fuda"; b.dataset.id=m.id;
-      b.innerHTML = imgHtml(m);
+      b.innerHTML = (kDir==="text") ? imgHtml(m) : '<div class="nameplate">'+m.name+'</div>';
       b.addEventListener("click", function(){ pickFuda(b,m); });
       grid.appendChild(b);
     });
@@ -221,14 +237,19 @@
     var ex=document.getElementById("karutaExplain"); ex.classList.add("hidden");
     if(kIdx>=kOrder.length){
       document.getElementById("yomiText").textContent="全部終わりました。おつかれさま。";
-      kCurrent=null;
+      kCurrent=null; kReadText="";
       var best = +(localStorage.getItem("kinokoKarutaBest")||0);
       if(kScore>best){ localStorage.setItem("kinokoKarutaBest", kScore); }
       document.getElementById("karutaBest").textContent = localStorage.getItem("kinokoKarutaBest")||"-";
       return;
     }
     kCurrent = kOrder[kIdx];
-    document.getElementById("yomiText").textContent = kCurrent.clue + "。" + kCurrent.features;
+    kReadText = kCurrent.clue + "。" + kCurrent.features;
+    if(kDir==="text"){
+      document.getElementById("yomiText").textContent = kReadText;
+    }else{
+      document.getElementById("yomiText").innerHTML = "このキノコの名前は？" + imgHtml(kCurrent);
+    }
   }
   function pickFuda(btn,m){
     if(!kCurrent) return;
@@ -251,7 +272,7 @@
   }
   document.getElementById("karutaStart").addEventListener("click", startKaruta);
   document.getElementById("speakBtn").addEventListener("click", function(){
-    var t=document.getElementById("yomiText").textContent;
+    var t = kReadText || document.getElementById("yomiText").textContent;
     if("speechSynthesis" in window && t){
       speechSynthesis.cancel();
       var u=new SpeechSynthesisUtterance(t); u.lang="ja-JP"; u.rate=0.95;
