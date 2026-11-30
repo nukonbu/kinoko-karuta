@@ -338,7 +338,7 @@ const MUSHROOMS = [
     yomi: "食べられる。マツタケに似た姿で、香りも似ているが少し控えめ。アカマツ林ではなく、コナラやクヌギ、シイなどの広葉樹林の地面に生える。ニセマツタケとも呼ばれる、広葉樹林のマツタケとして知られている。",
     lookalike: "マツタケ（食用）はアカマツ林に出る。マツタケモドキ（要注意）は香りがさらに弱い。生える林が決め手。",
     regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "", author: "ヘブンリーブルー", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Bakamatsutake.jpg"
+    img: "images/bakamatsutake.jpg", author: "ヘブンリーブルー", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Bakamatsutake.jpg"
   },
   {
     id: "akahatsu", name: "アカハツ", scientific: "Lactarius akahatsu",
@@ -348,7 +348,7 @@ const MUSHROOMS = [
     yomi: "食べられる。傘は赤橙色で、傷つけると赤い乳液が出て、やがて緑色に変色する。アカマツ・クロマツ林の地面に生える。赤い乳を出す松林のキノコとして知られている。",
     lookalike: "ドクササコ（毒）は乳液が出ず、笹やぶに出る。乳液の色と変色を確かめること。似たチチタケの仲間は多いので慎重に。",
     regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "", author: "lxjfx", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lactarius_akahatsu_Nobuj._Tanaka_665711.jpg"
+    img: "images/akahatsu.jpg", author: "lxjfx", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lactarius_akahatsu_Nobuj._Tanaka_665711.jpg"
   },
   {
     id: "chichitake", name: "チチタケ", scientific: "Lactifluus volemus",
@@ -358,7 +358,7 @@ const MUSHROOMS = [
     yomi: "食べられる。傘は黄褐色から茶色で、表面はビロードのよう。傷つけると白い乳液がたくさん出て、やがて茶色に変わる。ブナ・ナラ・シイなどの林の地面に生える。乳の多さと独特の匂いで知られる、夏の食用キノコだ。",
     lookalike: "ドクササコ（毒）は乳液が出ない。乳液が出るかどうかが大きな分かれ目になる。",
     regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "", author: "James St. John", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Lactifluus_volemus_(tawny_milkcap_mushroom)_1.jpg"
+    img: "images/chichitake.jpg", author: "James St. John", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Lactifluus_volemus_(tawny_milkcap_mushroom)_1.jpg"
   },
   {
     id: "akayamadori", name: "アカヤマドリ", scientific: "Rugiboletus extremiorientalis",
@@ -368,7 +368,7 @@ const MUSHROOMS = [
     yomi: "食べられる。傘は赤褐色から黄赤色で大きく育ち、裏の管孔は黄色い。肉は傷つけても青くならない。ブナ・ミズナラ・シイなどの林の地面に生える。山にどっしりと出る、大型の食用イグチとして知られている。",
     lookalike: "ドクヤマドリ（毒）は管孔が赤っぽく、肉が青く変色する。管孔の色と変色の有無が決め手。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "", author: "Σ64", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Leccinum_extremiorientale_01.jpg"
+    img: "images/akayamadori.jpg", author: "Σ64", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Leccinum_extremiorientale_01.jpg"
   },
   {
     id: "beninaginata", name: "ベニナギナタタケ", scientific: "Clavulinopsis miyabeana",
@@ -378,6 +378,6 @@ const MUSHROOMS = [
     yomi: "食べられる。鮮やかな赤から橙赤色の、細い棒のような姿をしている。林の地面や苔の間に、夏から秋に生える。赤いナギナタのような姿が名前の由来の、小さなキノコとして知られている。",
     lookalike: "カエンタケ（猛毒）も赤い棒状だが、太く炎のような形で、枯れ木の根元に出る。赤い棒状のキノコはカエンタケを疑い、近寄らないのが安全。",
     regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
-    img: "", author: "Alpsdake", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Clavulinopsis_miyabeana.jpg"
+    img: "images/beninaginata.jpg", author: "Alpsdake", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Clavulinopsis_miyabeana.jpg"
   }
 ];
