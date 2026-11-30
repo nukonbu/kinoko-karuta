@@ -245,7 +245,7 @@
       return;
     }
     kCurrent = kOrder[kIdx];
-    kReadText = edPrefix(kCurrent) + "。" + kCurrent.clue + "。";
+    kReadText = edPrefix(kCurrent) + "。" + (kCurrent.yomi || kCurrent.clue);
     if(kDir==="text"){
       document.getElementById("yomiText").textContent = kReadText;
     }else{
