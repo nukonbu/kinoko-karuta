@@ -60,6 +60,9 @@
   .zukan-item:first-child{border-top:none}
   .zukan-item img{width:130px;height:110px;object-fit:cover;border-radius:10px;background:#efe9da;flex:none}
   .zukan-item .noimg{width:130px;height:110px;flex:none;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f1ead9,#f1ead9 10px,#ece3cd 10px,#ece3cd 20px);border-radius:10px;color:var(--muted);font-size:.8rem}
+  .zukan-item{scroll-margin-top:14px}
+  .zukan-item.highlight{background:#fdf3d7;border-radius:10px}
+  .mlink{color:#1d6fb8;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
   .zukan-item h3{margin:0 0 4px;font-size:1.05rem}
   .zukan-item .sci{color:var(--muted);font-style:italic;font-size:.85rem}
   .zukan-item p{margin:6px 0;line-height:1.7;font-size:.92rem}
@@ -94,6 +97,7 @@
       <button data-mode="karuta" class="modeBtn">カルタ</button>
       <button data-mode="quiz" class="modeBtn sub">同定クイズ</button>
       <button data-mode="zukan" class="modeBtn sub">図鑑</button>
+      <a href="shop.html" style="text-decoration:none;padding:9px 16px;border-radius:999px;border:1px solid var(--accent);background:#fff;color:var(--accent)">お店ゲーム ▶</a>
     </div>
     <p class="note" style="margin:12px 0 0">
       分布は図鑑などに基づく地方単位の目安です。実際の発生は場所と年で変わります。
@@ -336,15 +340,54 @@
   document.getElementById("quizNext").addEventListener("click", nextQuiz);
 
   /* ===== 図鑑 ===== */
+  var NAME_LINKS = [];
+  MUSHROOMS.forEach(function(m){
+    NAME_LINKS.push({label:m.name, id:m.id});
+    (m.aliases||[]).forEach(function(a){ NAME_LINKS.push({label:a, id:m.id}); });
+  });
+  NAME_LINKS.sort(function(a,b){ return b.label.length - a.label.length; });
+  function linkify(text, selfId){
+    var tokens = [];
+    var out = text;
+    NAME_LINKS.forEach(function(nl, i){
+      if(nl.id===selfId) return;
+      if(out.indexOf(nl.label)<0) return;
+      var token = "\u0001"+i+"\u0002";
+      out = out.split(nl.label).join(token);
+      tokens.push({token:token, nl:nl});
+    });
+    tokens.forEach(function(t){
+      out = out.split(t.token).join("<a class='mlink' href='#zukan-"+t.nl.id+"' data-mid='"+t.nl.id+"'>"+t.nl.label+"</a>");
+    });
+    return out;
+  }
+  function gotoZukan(id){
+    var el = document.getElementById("zukan-"+id);
+    if(!el){
+      regionSel.value=""; prefSel.value=""; refresh();
+      el = document.getElementById("zukan-"+id);
+    }
+    if(el){
+      el.scrollIntoView({behavior:"smooth", block:"start"});
+      el.classList.add("highlight");
+      setTimeout(function(){ el.classList.remove("highlight"); }, 1800);
+    }
+  }
+  document.getElementById("zukanList").addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest(".mlink") : null;
+    if(!a) return;
+    e.preventDefault();
+    gotoZukan(a.dataset.mid);
+  });
   function renderZukan(){
     var list=document.getElementById("zukanList"); list.innerHTML="";
     pool().forEach(function(m){
-      var d=document.createElement("div"); d.className="zukan-item";
+      var d=document.createElement("div"); d.className="zukan-item"; d.id="zukan-"+m.id;
       d.innerHTML = imgHtml(m) +
         "<div><h3>"+m.name+" <span class='sci'>"+m.scientific+"</span></h3>"+
         "<span class='tag "+m.edibility+"'>"+edLabel(m.edibility)+"</span>"+
         m.regions.map(function(r){return "<span class='tag region'>"+r+"</span>";}).join("")+
-        "<p>季節："+m.season+"<br>生える場所："+m.habitat+"<br>特徴："+m.features+"<br>見分け："+m.lookalike+"</p></div>";
+        "<p>季節："+m.season+"<br>生える場所："+m.habitat+"<br>特徴："+linkify(m.features, m.id)+"<br>見分け："+linkify(m.lookalike, m.id)+"</p></div>";
       list.appendChild(d);
     });
     if(!list.children.length){ list.innerHTML="<p class='note'>この地域のキノコはまだ登録がありません。</p>"; }
