@@ -24,6 +24,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "春・秋（栽培は通年）", habitat: "シイ・カシ・クヌギなどの枯れ木、ほだ木",
     features: "傘は茶褐色で、白っぽい綿毛状の模様が出る。ひだは白くて細かい。軸は太くてしっかりしている。",
     clue: "茶色い傘に白い綿毛、枯れ木に育つ味の王様",
+    yomi: "傘は茶褐色で白っぽい綿毛状の模様が出て、ひだは白くて細かい。シイ・カシ・クヌギなどの枯れ木や、ほだ木に生える。うま味の強さから、味の王様と呼ばれている。",
     lookalike: "ツキヨタケ（毒）と間違えないこと。ツキヨタケはひだが暗闇で光り、軸の根元に黒いシミがある。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/shiitake.jpg", author: "frankenstoen", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg"
@@ -33,6 +34,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "秋", habitat: "ミズナラ・シイなどの大木の根元",
     features: "灰褐色の小さな傘が何十枚も重なって、大きな株になる。傘の裏は白い管孔。見つけると踊るほど嬉しい、という名の由来がある。",
     clue: "大木の根元に灰色の花束、見つければ踊る",
+    yomi: "灰褐色の小さな傘が何十枚も重なって大きな株になり、傘の裏は白い管孔。ミズナラ・シイなどの大木の根元に生える。見つけると嬉しくて踊る、という名前の由来で知られている。",
     lookalike: "よく似た毒キノコは少ないが、古くなったものは食あたりする。",
     regions: ["北海道", "東北", "関東", "中部", "近畿"],
     img: "images/maitake.jpg", author: "Therewillbesixmushrooms", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Maitake.jpg"
@@ -42,6 +44,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "晩秋〜春（寒い時期）", habitat: "エノキ・ヤナギ・ポプラなどの枯れ木",
     features: "野生のものは傘が茶色くて大きく開く。軸の根元が黒っぽいビロード状。市販の白くて細い姿とは別物に見える。寒さに強く、雪の中でも出る。",
     clue: "雪の中でも出る茶色い傘、根元は黒いビロード",
+    yomi: "野生のものは傘が茶色くて大きく開き、軸の根元が黒っぽいビロード状。エノキ・ヤナギなどの枯れ木に、晩秋から春の寒い時期に生える。雪の中でも出ることから、ユキノシタの別名で知られている。",
     lookalike: "猛毒のドクササコや、ヒメアジロガサ（毒）と生える場所が重なる。枯れ木のキノコは一つずつ確かめること。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/enokitake.jpg", author: "Archenzo", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Flammulina_velutipes.JPG"
@@ -51,6 +54,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "秋〜初冬", habitat: "ブナ・ナラなどの枯れ木・切り株",
     features: "傘も軸も強いぬめりに覆われ、傘は茶色でつやがある。幼菌の時は傘に白い膜の名残が付く。東北の山の秋の味覚。",
     clue: "つやつやのぬめり傘、ブナの枯れ木の秋の味",
+    yomi: "傘も軸も強いぬめりに覆われ、傘は茶色でつやがある。ブナ・ナラなどの枯れ木や切り株に生える。東北の山の秋の味覚と呼ばれている。",
     lookalike: "ニガクリタケ（毒）はぬめりがなく苦い。枯れ木に群生する茶色いキノコは要注意。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国"],
     img: "images/nameko.jpg", author: "Qwert1234", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Pholiota_microspora_2.JPG"
@@ -60,6 +64,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "晩秋〜春", habitat: "広葉樹の枯れ木・弱った木",
     features: "灰色〜青灰色の傘が、棚のように重なって出る。ひだは軸に長く垂れる。軸は短く、端に寄って付く。",
     clue: "枯れ木に重なる灰色の棚、ひだは軸へ流れ落ちる",
+    yomi: "灰色から青灰色の傘が棚のように重なって出て、ひだは軸に長く垂れ下がる。広葉樹の枯れ木や弱った木に生える。店先ではシメジの名で売られることも多いキノコとして知られている。",
     lookalike: "ツキヨタケ（毒）は色が似ることがあるが、ひだが光ることと、肉に黒いシミがあることで見分ける。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/hiratake.jpg", author: "Jean-Pol GRANDMONT", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Pleurotus_ostreatus_JPG7.jpg"
@@ -69,6 +74,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "秋", habitat: "アカマツ林の地面",
     features: "傘は茶色で繊維状のささくれがあり、縁が内側に巻く。強い独特の香りが最大の特徴。軸は太く、根元に向けて少し太くなる。",
     clue: "香りで分かる秋の王、アカマツ林の地面から",
+    yomi: "傘は茶色で繊維状のささくれがあり、縁が内側に巻く。何より、強い独特の香りが目印。アカマツ林の地面に生える。香りで分かる秋の王と呼ばれている。",
     lookalike: "マツタケモドキ（可食だが別種）や、ニセマツタケなど近縁種がある。香りの弱いものは疑うこと。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/matsutake.jpg", author: "Tomomarusan", license: "CC BY 2.5", source: "https://commons.wikimedia.org/wiki/File:Matsutake.jpg"
@@ -78,6 +84,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "秋", habitat: "コナラ・クヌギ・アカマツの混ざる林の地面",
     features: "傘は灰褐色で、開いても縁が少し内に巻く。肉は締まって歯切れがよく、「香りマツタケ、味シメジ」と言われる味の主役。",
     clue: "味で名高い灰色の傘、歯切れのよさが自慢",
+    yomi: "傘は灰褐色で、開いても縁が少し内側に巻く。肉は締まって歯切れがよい。コナラ・クヌギ・アカマツの混ざる林の地面に生える。「香りマツタケ、味シメジ」と言われる、味の主役として知られている。",
     lookalike: "猛毒ではないがクサウラベニタケ（毒）と紛らわしい。ひだの色（ピンク味を帯びる）で見分ける。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/honshimeji.jpg", author: "Kuha455405", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lyophyllum_shimeji.jpg"
@@ -87,6 +94,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "秋〜初冬", habitat: "広葉樹の切り株・枯れ木",
     features: "傘はレンガ色〜栗色で、縁に白い綿毛が残る。株立ちして群生する。ひだは初め白っぽく、のち紫がかった灰色になる。",
     clue: "栗色の傘が株立ちに、切り株の秋の顔",
+    yomi: "傘はレンガ色から栗色で、縁に白い綿毛が残る。株立ちになって群生する。広葉樹の切り株や枯れ木に生える。切り株に出る秋の顔として知られている。",
     lookalike: "ニガクリタケ（毒）は傘が黄色味が強く、かじると非常に苦い。色味と苦味で見分ける。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/kuritake.jpg", author: "Archenzo", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:HypholomaSublateritium.jpg"
@@ -96,6 +104,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "夏〜秋", habitat: "アカマツ・クロマツ林の地面",
     features: "傘は茶色でぬめりがあり、裏は黄色いスポンジ状（管孔）。軸に細かい粒点がある。茹でると紫色に変色するのが特徴。",
     clue: "松林の茶色い傘、茹でれば紫に染まる",
+    yomi: "傘は茶色でぬめりがあり、裏は黄色いスポンジ状。茹でると紫色に変色するのが目印。アカマツ・クロマツ林の地面に生える。傘の裏が網目に見えることが、名前の由来とされている。",
     lookalike: "ドクササコ（毒）は形は違うが同じ松林に出る。イグチの仲間は毒が少ないが、管孔の色を確かめること。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国"],
     img: "images/amitake.jpg", author: "Holger Krisp", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:K%C3%B6rnchen-R%C3%B6hrling_Suillus_granulatus_1.jpg"
@@ -105,6 +114,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "春と秋", habitat: "畑のあぜ、道端、庭などの地面",
     features: "傘は灰褐色で、大きな株になって群生する。畑や庭先など、人の暮らしの近くに出るのが名前の由来。肉は締まって出汁がよく出る。",
     clue: "畑のあぜに大きな株、暮らしのそばの味",
+    yomi: "傘は灰褐色で、大きな株になって群生する。肉は締まって出汁がよく出る。畑のあぜや道端、庭など、人の暮らしの近くの地面に生える。畑に出ることが名前の由来で、暮らしのそばの味として知られている。",
     lookalike: "クサウラベニタケ（毒）が同じような場所に出る。ひだの色の変化（白→ピンク）を確かめる。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/hatakeshimeji.jpg", author: "Sui-setz", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lyophyllum_decastes_071012.jpg"
@@ -114,6 +124,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "夏〜秋", habitat: "シイ・カシ・ブナなどの林の地面",
     features: "傘は鮮やかな赤〜オレンジで、ひだと軸は黄色。幼菌は白い卵のような殻から出てくる。美しい食用キノコだが、テングタケの仲間なので同定は慎重に。",
     clue: "卵から生まれる真っ赤な傘、黄色いひだ",
+    yomi: "傘は鮮やかな赤からオレンジで、ひだと軸は黄色。幼菌は白い卵のような殻から出てくる。シイ・カシ・ブナなどの林の地面に生える。卵のような幼菌の姿が、そのまま名前になっている。",
     lookalike: "ベニテングタケ（毒）は傘に白いイボが付き、ひだは白い。ドクツルタケ（猛毒）も卵から出るが全体が白い。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/tamagotake.jpg", author: "Larissa Trievweiler Pereira", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Amanita_caesareoides_275528.jpg"
@@ -123,6 +134,7 @@ const MUSHROOMS = [
     edibility: "edible", season: "晩秋〜初冬", habitat: "林の落ち葉の上、堆肥の近く",
     features: "全体が淡い紫色で、傘はのちに茶色味を帯びる。独特の強い香りがある。生食は厳禁で、必ず加熱する。",
     clue: "晩秋の落ち葉に淡い紫、香りの強い傘",
+    yomi: "全体が淡い紫色で、独特の強い香りがある。林の落ち葉の上や、堆肥の近くに、晩秋から初冬に生える。紫の色合いが名前の由来で、晩秋の落ち葉のキノコとして知られている。",
     lookalike: "フウセンタケの仲間には毒種があり、紫色のキノコは種類が多い。香りとひだの色を確かめる。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/murasakishimeji.jpg", author: "Archenzo", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Lepista_nuda.jpg"
@@ -132,6 +144,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "夏〜秋", habitat: "ブナ・イタヤカエデなどの枯れ木",
     features: "傘は茶色〜紫褐色。ひだは暗闇で青白く光る。肉を裂くと根元近くに黒いシミがある。中毒事故が最も多い毒キノコの一つ。",
     clue: "闇でひだが光る傘、裂けば根元に黒いシミ",
+    yomi: "傘は茶色から紫褐色。ひだは暗闇で青白く光り、肉を裂くと根元近くに黒いシミがある。ブナなどの枯れ木に生える。夜に光る姿から、月夜の名が付いたとされている。",
     lookalike: "シイタケ・ヒラタケ・ムキタケと間違えて事故になる。枯れ木の茶色いキノコは、光とシミを必ず確かめる。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/tsukiyotake.jpg", author: "あおもりくま", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Omphalotus_guepiniformis_Berk_Neda_02.jpg"
@@ -141,6 +154,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "夏〜秋", habitat: "シイ・カシ・ナラなどの林の地面",
     features: "全体が真っ白で美しい。軸にツバと、根元に袋状のツボがある。一本で致死量に達する猛毒。「殺しの天使」と呼ばれる。",
     clue: "真っ白な死の天使、根元に袋を持つ猛毒",
+    yomi: "全体が真っ白で美しく、軸にツバ、根元に袋状のツボがある。シイ・カシ・ナラなどの林の地面に生える。一本で致死量に達する猛毒で、殺しの天使と呼ばれている。",
     lookalike: "タマゴタケの白い幼菌や、シロオオハラタケなど白い食用菌と間違う危険。白いテングタケの仲間は絶対に食べない。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/dokutsurutake.jpg", author: "Cephas", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Amanita_virosa_UL_01.jpg"
@@ -150,6 +164,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "夏〜秋", habitat: "ブナ・ナラ・松などの林の地面",
     features: "傘は灰褐色で、白い小さなイボが散らばる。軸にツバ、根元にツボの名残が段になる。幻覚や意識障害を起こす毒がある。",
     clue: "灰色の傘に白いイボ、名の知れた毒の顔",
+    yomi: "傘は灰褐色で、白い小さなイボが散らばる。軸にツバがあり、根元のツボの名残が段になる。ブナ・ナラ・松などの林の地面に生える。天狗の名を冠する、毒キノコの代表格として知られている。",
     lookalike: "タマゴタケモドキなど近縁の毒種も多い。テングタケの仲間は観賞だけにするのが無難。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/tengutake.jpg", author: "Holger Krisp", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Pantherpilz_Amanita_pantherina.jpg"
@@ -159,6 +174,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "夏〜秋", habitat: "シラカバ・ブナ・松などの林の地面",
     features: "鮮やかな赤い傘に白いイボ。絵本に出てくる毒キノコの代表。毒成分は水に溶けやすく、地方によっては塩漬けで食べる例もあるが、素人は手を出さないこと。",
     clue: "絵本の赤い傘、白いイボは毒の印",
+    yomi: "鮮やかな赤い傘に白いイボが付く。シラカバ・ブナ・松などの林の地面に生える。絵本に出てくる毒キノコの姿そのものとして知られている。",
     lookalike: "タマゴタケ（食用）はひだが黄色く、傘にイボがない。色が似ても、ひだとイボで見分ける。",
     regions: ["北海道", "東北", "中部", "近畿"],
     img: "images/benitengutake.jpg", author: "Kieran Roy Powell", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg"
@@ -168,6 +184,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "夏〜秋", habitat: "ブナ・ナラ・シイなどの林の地面",
     features: "傘は灰褐色で地味。ひだは初め白く、熟すとピンク色になる。下痢・嘔吐を起こす。中毒事故の多い毒キノコ。",
     clue: "地味な灰色、ひだは白からピンクへ変わる毒",
+    yomi: "傘は灰褐色で地味な姿。ひだは初め白く、熟すとピンク色に変わる。ブナ・ナラ・シイなどの林の地面に生える。食用のシメジ類に紛れる、中毒事故の多い毒キノコとして知られている。",
     lookalike: "ホンシメジ・ハタケシメジ・ウラベニホテイシメジと間違えやすい。ひだのピンク化が決め手。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/kusaura.jpg", author: "billyd", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Entoloma_rhodopolium_947421.jpg"
@@ -177,6 +194,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "夏〜秋", habitat: "ナラ・コナラなどの枯れ木の根元、地面",
     features: "燃える炎のような真っ赤な、棒状・サンゴ状の姿。触るだけでも皮膚が炎症を起こすことがある猛毒。食べれば少量でも致死的。",
     clue: "炎のような赤い棒、触ってもいけない猛毒",
+    yomi: "燃える炎のような真っ赤な、棒状やサンゴ状の姿をしている。ナラ・コナラなどの枯れ木の根元や地面に出る。触るだけでも皮膚が炎症を起こすことがある、火炎の名の通りの猛毒として知られている。",
     lookalike: "ベニナギナタタケ（無毒とされる）など赤い棒状のキノコがあるが、赤い棒状は近寄らないのが安全。",
     regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/kaentake.jpg", author: "Kouchun", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Podostroma_cornu-damae.jpg"
@@ -186,6 +204,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "秋", habitat: "笹やぶ、竹林、スギ林の地面",
     features: "傘は茶色で、開くと漏斗のようにくぼむ。食べると数日後に手足の先が赤く腫れて激しく痛む、恐ろしい中毒を起こす。東北・北陸に多い。",
     clue: "笹やぶの茶色い漏斗、手足を襲う遅い毒",
+    yomi: "傘は茶色で、開くと漏斗のようにくぼむ。笹やぶや竹林、スギ林の地面に生える。食べると数日後に手足の先が赤く腫れて激しく痛む、東北・北陸に多い恐ろしい毒として知られている。",
     lookalike: "アカハツやチチタケなど茶色い食用菌と間違える。笹やぶの茶色いキノコは特に慎重に。",
     regions: ["北海道", "東北", "中部"],
     img: "images/dokusasako.jpg", author: "Japonica", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Clitocybe_acromelalga_99_11_2_0002.jpg"
@@ -195,6 +214,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "春〜秋", habitat: "針葉樹・広葉樹の切り株・枯れ木",
     features: "傘は硫黄色〜黄褐色で、株立ちに群生する。かじると強烈に苦い。ひだは初め黄色で、のち暗い緑灰色になる。",
     clue: "黄色い株立ち、かじれば強烈な苦さの毒",
+    yomi: "傘は硫黄色から黄褐色で、株立ちになって群生する。かじると強烈に苦い。針葉樹や広葉樹の切り株・枯れ木に生える。苦さが名前の由来で、クリタケに紛れる毒として知られている。",
     lookalike: "クリタケ・ナメコなど枯れ木の食用菌と混生することも。黄色味の強い株立ちは避ける。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/nigakuritake.jpg", author: "Kreuzschnabel", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:2014_Hypholoma_fasciculare.jpg"
@@ -204,6 +224,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "夏〜秋", habitat: "針葉樹の切り株・埋もれ木、公園の木の根元",
     features: "傘は黄褐色で大きく、しっかりした株になる。食べると幻覚が現れて笑い出す、という中毒で知られる。苦味が強い。",
     clue: "大きな黄褐色の株、笑いの幻覚を呼ぶ毒",
+    yomi: "傘は黄褐色で大きく、しっかりした株になる。苦味が強い。針葉樹の切り株や埋もれ木、公園の木の根元に出る。食べると幻覚が現れて笑い出すという中毒から、笑いの名が付いたとされている。",
     lookalike: "クリタケの仲間と間違えることがある。公園や庭の木の根元に出る大きな株は食べない。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/oowaraitake.jpg", author: "Tony Wills", license: "CC BY 2.5", source: "https://commons.wikimedia.org/wiki/File:Gymnopilus_junonius-02.jpg"
@@ -213,6 +234,7 @@ const MUSHROOMS = [
     edibility: "caution", season: "秋", habitat: "スギの切り株・枯れ木",
     features: "真っ白で羽のような傘が重なって出る。昔は食用とされたが、2004年に腎臓の悪い人が脳症を起こす事故があり、今は食べないこととされている。",
     clue: "杉の木に白い羽、昔の食用・今は要注意",
+    yomi: "真っ白で羽のような傘が重なって出る。スギの切り株や枯れ木に生える。昔は食用とされたが、今は食べないこととされている、要注意のキノコとして知られている。",
     lookalike: "ウスヒラタケ（食用）とよく似る。スギの木に出る白いヒラタケ型は食べないのが現在の約束。",
     regions: ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/sugihiratake.jpg", author: "Strobilomyces", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Pleurocybella_050919low.jpg"
@@ -222,6 +244,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "夏", habitat: "シイ・カシなどの林の地面",
     features: "傘は灰褐色で、傷つけると赤く変色し、のちにゆっくり黒くなる。横紋筋融解症という重い中毒を起こす猛毒。主に西日本に多い。",
     clue: "傷で赤く、やがて黒く染まる夏の猛毒",
+    yomi: "傘は灰褐色で、傷つけると赤く変色し、のちにゆっくり黒くなる。シイ・カシなどの林の地面に、夏に生える。横紋筋融解症という重い中毒を起こす、西日本に多い猛毒として知られている。",
     lookalike: "クロハツ（同じく毒）や、アカカバイロタケなどベニタケの仲間と紛らわしい。変色の順番が手がかり。",
     regions: ["関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/nisekurohatsu.jpg", author: "中距離快速", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Russula_subnigricans.jpg"
@@ -231,6 +254,7 @@ const MUSHROOMS = [
     edibility: "poison", season: "夏〜秋", habitat: "ブナ・ミズナラなどの林の地面",
     features: "傘は黄褐色で大きく、裏の管孔は赤っぽい。肉は傷つけると青く変色する。下痢・嘔吐を起こす毒イグチ。",
     clue: "山の赤いスポンジ裏、裂けば青く染まる毒イグチ",
+    yomi: "傘は黄褐色で大きく、裏の管孔は赤っぽい。肉は傷つけると青く変色する。ブナ・ミズナラなどの林の地面に生える。管孔の赤さと青変が目印の、毒イグチの代表として知られている。",
     lookalike: "アカヤマドリ（食用）は管孔が黄色で変色しない。管孔の赤さと青変が決め手。",
     regions: ["東北", "関東", "中部", "近畿", "中国", "四国", "九州"],
     img: "images/dokuyamadori.jpg", author: "ヘブンリーブルー", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Doku_yamadori.jpg"
