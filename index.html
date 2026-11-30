@@ -245,7 +245,7 @@
       return;
     }
     kCurrent = kOrder[kIdx];
-    kReadText = edPrefix(kCurrent) + "。" + kCurrent.clue + "。" + kCurrent.features;
+    kReadText = edPrefix(kCurrent) + "。" + kCurrent.clue + "。";
     if(kDir==="text"){
       document.getElementById("yomiText").textContent = kReadText;
     }else{
@@ -257,7 +257,7 @@
     if(m.id===kCurrent.id){
       btn.classList.add("taken"); kScore++; kIdx++;
       var ex=document.getElementById("karutaExplain");
-      ex.innerHTML = "<b>"+m.name+"</b>（"+m.scientific+"） ― "+edLabel(m.edibility)+"<br>"+m.lookalike;
+      ex.innerHTML = "<b>"+m.name+"</b>（"+m.scientific+"） ― "+edLabel(m.edibility)+"<br>"+m.features+"<br>見分け："+m.lookalike;
       ex.classList.remove("hidden");
       setTimeout(nextYomi, 900);
     }else{
